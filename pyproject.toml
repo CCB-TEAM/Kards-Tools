@@ -1,0 +1,24 @@
+[project]
+name = "kards-tools"
+version = "2.0.0"
+description = "KARDS local multi-account manager and one-click switcher"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.34.0",
+  "httpx>=0.28.0",
+  "cryptography>=44.0.0",
+  "psutil>=6.1.0",
+  "websockets>=14.0",
+]
+
+[project.scripts]
+kards-tools = "kards_tools.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kards_tools"]
