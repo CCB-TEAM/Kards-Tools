@@ -25,11 +25,12 @@ cargo build --release --locked --manifest-path client/offline/Cargo.toml --targe
 
 ## 可选的后台与接管验证
 
-在本目录运行。检查使用隔离账号数据和模拟对局。
+在本目录运行。检查使用隔离账号数据和模拟对局。选牌测试依赖后台构建生成的路由表，应在构建后运行。
 
 ```powershell
 uv sync --project data/kardstool-local/console-v2 --frozen --no-install-project --python 3.12
 python -X utf8 -B -m client.admin.build
+python -X utf8 -B -m unittest client.test_matching
 cargo fetch --locked --manifest-path data/offline-core/source/core/Cargo.toml
 python -X utf8 -B -m client.control.build
 $python = ".\data\kardstool-local\console-v2\.venv\Scripts\python.exe"
@@ -45,7 +46,6 @@ $python = ".\data\kardstool-local\console-v2\.venv\Scripts\python.exe"
 
 ```powershell
 python -X utf8 -B -m client.offline.train --deck-file client/offline/jp-pl.txt --name jp-pl-study --games 24 --tests 8
-python -X utf8 -B -m unittest client.test_matching
 Push-Location replay-ui
 .\node_modules\.bin\vitest.cmd run --config vite.tracker.config.ts src/tracker
 Pop-Location
