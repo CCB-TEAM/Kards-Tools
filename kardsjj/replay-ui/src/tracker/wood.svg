@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="none">
+<defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".006 .29" numOctaves="4" seed="23" result="fibres"/>
+    <feColorMatrix in="fibres" type="matrix" values="1.1 0 0 0 .02  .82 0 0 0 -.01  .62 0 0 0 -.035 0 0 0 0 1" result="tones"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".003 .008" numOctaves="3" seed="14" result="warp"/>
+    <feDisplacementMap in="tones" in2="warp" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="dust"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" seed="10"/></filter>
+  <pattern width="1280" height="146" id="plank" patternUnits="userSpaceOnUse">
+    <path d="M0 0H1280" stroke="#160b06" stroke-opacity=".9" stroke-width="4"/>
+    <path d="M0 2H1280" stroke="#ffe0a3" stroke-opacity=".24" stroke-width="1"/>
+    <path d="M0 144H1280" stroke="#241510" stroke-opacity=".55" stroke-width="2"/>
+  </pattern>
+</defs>
+<rect width="1280" height="720" fill="#664633"/>
+<rect x="-40" y="-40" width="1360" height="800" filter="url(#grain)" opacity=".38"/>
+<rect width="1280" height="720" filter="url(#dust)" opacity=".23" style="mix-blend-mode:soft-light"/>
+<rect width="1280" height="720" fill="url(#plank)"/>
+<g fill="none" stroke="#29180b" opacity=".31">
+ <path d="M14 383Q239 375 361 384T706 381M329 287L787 283M729 542Q782 537 883 542T1134 544M73 214T390 210M740 253T903 249" />
+ <path d="M81 484Q193 483 220 477T288 479 523 485M135 461Q199 468 231 474T398 469M148 481Q267 464 299 480" />
+ <ellipse cx="239" cy="476" rx="15" ry="3" fill="#2a180e"/>
+ <ellipse cx="1049" cy="226" rx="17" ry="4" fill="#2a180e"/>
+ <ellipse cx="1050" cy="226" rx="31" ry="8"/>
+ <path d="M760 241Q916 241 998 225T1083 225 1280 239M848 201Q988 197 1026 214T1260 217"/>
+</g>
+</svg>

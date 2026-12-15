@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreSources>$(MSBuildThisFileDirectory)</RestoreSources>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <StartupObject>PoolProbe</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Scratch)/KLink.Bot/**/*.cs;PoolProbe.cs" />
+  </ItemGroup>
+</Project>

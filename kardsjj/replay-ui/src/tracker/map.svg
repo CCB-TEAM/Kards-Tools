@@ -1,0 +1,18 @@
+<svg viewBox="0 0 1100 710" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".47" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern width="88" height="88" id="g" patternUnits="userSpaceOnUse"><path stroke="#eedfaa" opacity=".21" d="M0 88V0H88" fill="none"/><path stroke="#e4d6a7" opacity=".34" d="M0 7V0H7M81 0H88V7M0 81V88H7M81 88H88V81" fill="none"/></pattern>
+<path id="a" d="M-80 198C87 291 55 146 176 156S217 210 311 118 207 21 408-58"/>
+<path id="b" d="M-100 200Q25 280 24 171C24 83 165 15 196 105S242 201 298 82 451 56 464-50"/>
+<g id="v"><use href="#a"/><use href="#a" y="13"/><use href="#a" y="26"/><use href="#a" y="40"/><use href="#a" y="55"/><use href="#a" y="70"/><use href="#a" y="89"/></g>
+<g id="u"><use href="#b"/><use href="#b" y="10"/><use href="#b" y="25"/><use href="#b" y="43"/><use href="#b" y="58"/><use href="#b" y="76"/></g>
+</defs>
+<rect width="1100" height="710" fill="url(#g)" />
+<g stroke="#ddcca0" stroke-width="1.4" fill="none" opacity=".25">
+<use href="#v"/><use href="#u" transform="translate(1100 710) rotate(180)"/>
+<use href="#v" transform="translate(1130 0) scale(-.84 .8)"/><use href="#u" transform="translate(-10 720) scale(.8 -.75)"/>
+<path d="M-20 633Q212 520 296 500T641 273 822 210 1110 75M202 -40L304 148 231 427 400 758" stroke-dasharray="6 5" stroke-width="2"/>
+<path d="M1113 515L868 423 768 182 875 -20M609 703Q578 542 657 465T836 126"/>
+<circle cx="925" cy="196" r="51"/><circle cx="925" cy="196" r="57"/><path d="M925 125V265M854 196h142"/>
+<circle cx="165" cy="518" r="39"/><circle cx="165" cy="518" r="43"/><path d="M165 463V574M110 518h110"/>
+</g><rect width="1100" height="710" filter="url(#n)" opacity=".32"/></svg>

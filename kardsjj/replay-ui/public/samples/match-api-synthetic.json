@@ -1,0 +1,23 @@
+{
+  "test_only": "合成接口契约样本，不是真实对局，不证明实战数据完整性",
+  "timestamp": "2026-09-12T12:00:00Z",
+  "match_active": true,
+  "match_id": "synthetic-contract-only",
+  "local_side": 1,
+  "my_turn": true,
+  "kredits": {"mine_side": 1, "mine": {"kredits": 0, "max": 5}, "enemy": {"kredits": 2, "max": 4}},
+  "card_actors": [
+    {"CardID": 1, "class": "card_location_berlin_C", "Type": 1, "side": 1, "Location": 5, "zone": "support", "locationNumber": 1, "location_defense": 19},
+    {"CardID": 41, "class": "card_location_london_C", "Type": 1, "side": 2, "Location": 6, "zone": "support", "locationNumber": 0, "location_defense": 20},
+    {"CardID": 18, "class": "card_unit_arado_ar_196_C", "Type": 4, "side": 1, "Location": 7, "zone": "frontline", "locationNumber": 1, "attack": 7, "defense": 2, "operationCost": 0, "attackLeft": 0, "movementLeft": 0, "hasGuard": true, "isSuppressed": true},
+    {"CardID": 28, "class": "card_unit_finnish_boys_C", "Type": 6, "side": 1, "Location": 7, "zone": "frontline", "locationNumber": 0, "attack": 3, "defense": 4, "operationCost": 1},
+    {"CardID": 29, "class": "card_unit_finnish_boys_C", "Type": 6, "side": 1, "Location": 5, "zone": "support", "locationNumber": 0, "attack": 3, "defense": 4, "operationCost": 1},
+    {"CardID": 16, "class": "card_unit_arado_ar_196_C", "Type": 4, "side": 1, "Location": 1, "zone": "deck", "locationNumber": 0},
+    {"CardID": 60, "class": "card_event_wolfpack_C", "Type": 2, "side": 2, "Location": 2, "zone": "deck", "locationNumber": 0},
+    {"CardID": 30, "class": "card_event_wolfpack_C", "Type": 2, "side": 1, "Location": 3, "zone": "hand", "locationNumber": 0, "playCost": 0},
+    {"CardID": 61, "class": "card_unit_finnish_boys_C", "Type": 6, "side": 2, "Location": 4, "zone": "hand", "locationNumber": 0, "kredits": 3},
+    {"CardID": 37, "class": "card_event_wolfpack_C", "Type": 2, "side": 1, "Location": 8, "zone": "dead"}
+  ],
+  "history": [{"type": "测试差分", "note": "仅诊断，不转换为事件"}],
+  "changes": []
+}

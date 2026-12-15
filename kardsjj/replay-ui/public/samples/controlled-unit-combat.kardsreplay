@@ -1,0 +1,71 @@
+{
+  "formatVersion": "1.0",
+  "ruleVersion": "0.11.0",
+  "match": { "id": "private-v49-unit-combat", "label": "真实受控样本：单位对单位双向摧毁", "capturedAt": "2026-08-14T08:37:09Z" },
+  "frame0": {
+    "my": {
+      "label": "我方",
+      "deck": [],
+      "hand": [],
+      "support": [{ "instanceId": "private-v49:card:1", "definitionId": "card_location_changchun", "name": "我方总部", "owner": "my", "kind": "hq", "defense": 20 }],
+      "discard": [{ "instanceId": "private-v49:card:31", "definitionId": "card_unit_15th_cavalry_regiment", "name": "骑兵第15联队", "owner": "my", "kind": "unit", "attack": 2, "defense": 1 }]
+    },
+    "enemy": {
+      "label": "敌方",
+      "deck": [],
+      "hand": [],
+      "support": [
+        { "instanceId": "private-v49:card:41", "definitionId": "card_location_berlin", "name": "敌方总部", "owner": "enemy", "kind": "hq", "defense": 20 },
+        { "instanceId": "private-v49:card:4001", "definitionId": "card_unit_panzer_ii_a", "name": "二号坦克", "owner": "enemy", "kind": "unit", "attack": 1, "defense": 1 }
+      ],
+      "discard": []
+    },
+    "frontline": [{ "instanceId": "private-v49:card:24", "definitionId": "card_unit_3rd_yokosuka", "name": "横镇第三特别陆战队", "owner": "my", "kind": "unit", "attack": 1, "defense": 1 }],
+    "trust": "trusted"
+  },
+  "actions": [
+    {
+      "idx": 27,
+      "type": "XActionAttackCard",
+      "summary": "横镇第三特别陆战队攻击二号坦克（双向摧毁）",
+      "zActions": [
+        {
+          "sequence": 0,
+          "type": "ATTACK_CARD",
+          "summary": "横镇第三特别陆战队攻击二号坦克：各受 1 点伤害，双方均被摧毁",
+          "raw": {
+            "source": "all-match-actions",
+            "actionIdx": 27,
+            "actionType": "XActionAttackCard",
+            "subAction": {
+              "name": "ZActionAttackCard",
+              "defenderCardID": 4001,
+              "attackerLocation": "Board_Frontline",
+              "attackerMovementLeft": 0,
+              "attackerCardID": 24,
+              "defenderDestroyed": 1,
+              "defenderLocation": "Board_HQRight",
+              "damageAttacker": 1,
+              "wasShockAttack": 0,
+              "defenderDefense": 1,
+              "attackerDestroyed": 1,
+              "attackerDefense": 1,
+              "attackerHasEverAttacked": 1,
+              "damageDefender": 1,
+              "attackerAttackLeft": 0
+            }
+          },
+          "payload": {
+            "attackerInstanceId": "private-v49:card:24",
+            "defenderInstanceId": "private-v49:card:4001",
+            "damageDefender": 1,
+            "damageAttacker": 1,
+            "attackerAttackLeft": 0,
+            "attackerDestroyed": true,
+            "defenderDestroyed": true
+          }
+        }
+      ]
+    }
+  ]
+}

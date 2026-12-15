@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-@SCRIPT_HASH@'; style-src 'sha256-@STYLE_HASH@'">
+<title>KardsJJ · 卡牌规则核对</title>
+<style>
+:root{color-scheme:light;--ink:#192e35;--sub:#53686d;--line:#dce4e4;--dim:#f4f7f7;--sea:#06635d;--wash:#e4f3ef}
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f2;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{color:inherit;font:inherit;border:1px solid var(--line);background:white;border-radius:7px;min-width:0}
+button,select,summary{cursor:pointer}
+button,select{padding:6px 10px}
+button:hover,select:hover{border-color:#78a69f;background:var(--wash)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1f9284;outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--sea);color:var(--sea);background:var(--wash);font-weight:600}
+header{background:#132f37;color:white}
+.page{max-width:1480px;margin:auto;padding:0 clamp(16px,3vw,46px)}
+.mast,.row,.spread,.line,.deck,.tags{display:flex;align-items:center;gap:10px}
+.mast,.spread{justify-content:space-between}
+.mast{min-height:63px;flex-wrap:wrap;padding-block:10px}
+.mark{width:24px;height:29px;border:2px solid #a9e1cf;border-radius:4px;box-shadow:-4px 4px 0 -2px #132f37,-6px 6px 0 -2px #69aca2;margin:0 5px 4px 6px;display:grid;place-items:center}
+.mark:after{content:"";width:8px;height:8px;transform:rotate(45deg);background:#a9e1cf}
+h1,h2,h3,p{margin:0}
+h1{font-size:19px;font-weight:600;display:flex;align-items:center;gap:14px}
+h1 span{font-weight:400;color:#d5e8e5;font-size:16px;border-left:1px solid #56727a;padding-left:14px}
+.mast .row{font-size:13px;color:#d7e8e6}
+.mast select{background:#23444c;color:white;border-color:#59727a}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:17px 0 11px}
+.metric{padding:0 clamp(6px,1.6vw,24px);border-left:1px solid #cfdbdc;min-width:0}
+.metric:first-child{border-left:0;padding-left:0}
+.metric .spread{align-items:baseline;gap:6px}
+.metric strong{display:block;font-size:28px;line-height:1.2;font-weight:650;letter-spacing:-.5px}
+.metric:last-child strong{color:var(--sea)}
+.metric{display:flex;flex-direction:column;gap:5px}
+.metric progress{margin-top:auto}
+.metric small{line-height:1.35}
+small,.soft{font-size:13px;color:var(--sub)}
+progress{display:block;margin-top:7px;height:4px;border:0;width:100%;border-radius:6px;overflow:hidden;background:#d8e3e3;accent-color:var(--sea)}
+progress::-webkit-progress-bar{background:#d8e3e3}
+progress::-webkit-progress-value{background:#438c86}
+progress::-moz-progress-bar{background:#438c86}
+.scope-line{font-size:12px;color:var(--sub);flex-wrap:wrap;gap:6px}
+.plain{border:0;background:none;color:var(--sea);padding:2px 5px;font-size:13px}
+.legend{background:white;border:1px solid var(--line);border-radius:9px;padding:14px 18px;line-height:1.9;margin:8px 0}
+.deck,.tags{flex-wrap:wrap;gap:7px}
+.deck{padding:12px 0}
+.grade,.badge{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px}
+.grade strong{font-size:14px}
+.badge{color:var(--tone);background:var(--light);font-weight:600;border-radius:5px;padding:4px 8px}
+.green{--tone:#12774d;--light:#e3f5ea}
+.blue{--tone:#205cad;--light:#e5efff}
+.yellow{--tone:#916001;--light:#fff3cf}
+.red{--tone:#ac403a;--light:#ffede9}
+.dot{display:inline-block;width:8px;height:8px;background:var(--tone);border-radius:50%;flex-shrink:0}
+.impact{display:flex;align-items:center;gap:8px;border-top:1px solid #d2dfdf;padding:10px 0 13px}
+.impact select,.impact button{font-size:13px;padding:5px 8px}
+#top{display:flex;gap:7px;min-width:0;flex:1}
+#top button,#fn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fn{width:230px;max-width:27%}
+.workspace{display:grid;grid-template-columns:minmax(286px,26%) minmax(0,1fr);align-items:start;gap:16px;padding-bottom:24px}
+.paper{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 4px #071e2504;min-width:0;overflow:hidden}
+aside{position:sticky;top:10px;display:flex;flex-direction:column;max-height:calc(100vh - 26px)}
+.filters{padding:13px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.filters input{width:100%;background:var(--dim);padding:9px 12px}
+.filters select{width:100%;font-size:13px}
+.filters .spread{flex-wrap:wrap;gap:4px}
+#list{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.card{border:0;border-bottom:1px solid #ecf0f0;border-radius:0;padding:12px 13px;text-align:left;width:100%;background:white;gap:7px}
+.card[aria-current=true]{box-shadow:inset 3px 0 var(--sea);background:#e8f4f1}
+.card:focus-visible{outline-offset:-3px}
+.card span:first-child{flex:1;min-width:0}
+.card b,.card small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.card small{font-size:12px;margin-top:3px}
+.card .badge{font-size:12px;padding:3px 5px}
+.more{display:block;width:100%;padding:12px}
+article{overflow-wrap:anywhere}
+.intro,.section{padding:18px clamp(14px,2vw,26px)}
+.intro .spread{align-items:flex-start;flex-wrap:wrap}
+.section{border-top:1px solid var(--line)}
+.intro h2{font-weight:650;font-size:23px;line-height:1.25}
+h3{font-size:15px;font-weight:650;margin-bottom:10px}
+.intro .soft{margin-top:6px}
+.meta,.mono,.method{font-family:Consolas,"Cascadia Mono","Microsoft YaHei UI",monospace;font-size:12px}
+.meta{color:#60777b;margin-top:4px}
+.reason{border-left:3px solid var(--tone);background:var(--light);padding:9px 12px;margin-top:13px;border-radius:0 6px 6px 0}
+.state{font-size:12px;margin-top:10px;padding:3px 7px;border-radius:4px;background:var(--dim);color:#617479}
+.done{background:var(--wash);color:var(--sea)}
+.note{margin-top:9px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:left}
+th,td{padding:8px 12px;border-top:1px solid #e9efef}
+th{border:0;color:var(--sub);background:var(--dim);font-weight:500}
+tbody tr:last-child{background:#f0f8f5;font-weight:600}
+.method{background:#f5f7f8;padding:4px 7px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.caption{font-weight:600;font-size:13px;color:var(--sub);margin:10px 0 5px}
+details{margin-top:12px}
+summary{color:var(--sea);font-weight:600;font-size:13px}
+ol{margin:9px 0;padding-left:26px;line-height:1.9}
+.empty{padding:24px;color:var(--sub);line-height:1.8;font-size:14px}
+@media(max-width:960px){
+  .metrics{gap:6px}.metric{padding-inline:12px}.metric .spread{display:block}
+  .metric strong{font-size:23px}.metric .soft{font-size:12px}
+  #top button:nth-child(n+3){display:none}.workspace{grid-template-columns:minmax(244px,32%) minmax(0,1fr)}
+}
+@media(max-width:720px){
+  body{font-size:13px}.page{padding-inline:12px}
+  .workspace{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  aside{position:static;max-height:345px}
+  .card{padding:9px 12px}.filters{padding:10px;gap:6px}
+  .metrics{padding-top:12px;gap:4px}.metric{padding-inline:5px}.metric strong{font-size:19px}
+  .metric .soft{font-size:12px;white-space:nowrap}.metric small{display:none}
+  .metric strong{margin-top:3px}.metric{gap:7px}
+  .deck{gap:5px}.deck button{font-size:12px;padding:5px 7px}
+  .grade strong{font-size:12px}.impact{flex-wrap:wrap}#fn{max-width:60%;flex:1}
+  #top{order:3;flex-basis:100%}.mast{gap:8px}.mast .row{font-size:12px}
+  h1{font-size:17px}.intro h2{font-size:20px}.intro,.section{padding:14px}
+}
+@media(max-width:720px){
+  .side-table th,.side-table td{padding:8px}
+  .side-table td:not(:first-child){white-space:normal;overflow-wrap:anywhere;line-height:1.6}
+  .side-table td:nth-child(2){max-width:98px}
+}
+@media(max-width:430px){
+  .metrics{grid-template-columns:1.18fr 1fr 1fr 1fr 1.35fr}
+  .metric{padding-inline:3px}.metric strong{font-size:clamp(15px,4.6vw,19px)}
+  .metric .soft{font-size:clamp(10px,3vw,12px)}
+}
+#pathsDialog{width:min(872px,calc(100% - 24px));max-width:none;max-height:94dvh;padding:0;border:0;border-radius:12px;color:var(--ink);background:white;box-shadow:0 18px 72px #081e2744}
+#pathsDialog::backdrop{background:#0e292fb3}
+#pathsDialog .path-top{padding:14px 22px 9px;position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:1}
+.path-top h2{font-size:19px;font-weight:650}
+.path-top .spread{gap:8px}
+#pathsClose{padding:5px 12px}
+.path-track{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:12px 0 6px}
+.path-track button{position:relative;padding:6px 0;font-size:13px;border-radius:5px;white-space:nowrap}
+.path-track button[aria-pressed="true"]{background:var(--sea);color:white}
+.path-track .fork{border-color:var(--sea);border-width:2px;padding:5px 0}
+.path-body{padding:13px 22px 19px}
+#pathStatus{font-size:13px;color:var(--sub);padding-top:6px}
+.path-table{white-space:normal;table-layout:fixed;overflow-wrap:anywhere}
+.path-table tr:last-child{background:white;font-weight:400}
+.path-table th,.path-table td{vertical-align:middle;padding:6px 12px}
+.path-table th:first-child{width:18%;font-weight:500;color:var(--sub)}
+.path-table td{border-left:1px solid var(--line)}
+.path-table thead th{color:var(--ink);font-weight:650;background:#eaf1f1;border-top:0}
+.path-table td.differ{background:var(--wash);color:#075953;font-weight:650}
+.path-table tr.front th,.path-table tr.front td{background:#eff3f4;border-block:1px dashed #9cb4b5}
+.path-table tr.front td.differ{background:var(--wash)}
+.path-table tr.path-action td{vertical-align:top;padding-block:9px}
+.path-table .small{font-size:12px;color:var(--sub);margin-top:4px;font-weight:400}
+.path-table .diff-word{font-size:11px;display:block;color:#07625b}
+#pathFacts{line-height:1.75}
+#pathsDialog details p{margin-top:7px}
+@media(max-width:620px){
+ #pathsDialog{width:calc(100% - 12px);max-height:97dvh}
+ #pathsDialog .path-top,.path-body{padding:10px}
+ .path-top h2{font-size:17px}
+ .path-track{gap:3px;margin-top:9px}
+ .path-track button{font-size:12px}
+ .path-table{font-size:12px}
+ .path-table th,.path-table td{padding:5px 6px}
+ .path-table th:first-child{width:21%}
+ .path-table .small{font-size:11px}
+ #pathStatus,.path-body small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="page mast">
+    <div class="row"><i aria-hidden="true" class="mark"></i><h1>KardsJJ<span>卡牌规则核对</span></h1></div>
+    <div class="row"><span id="version"></span><select id="scope" aria-label="统计范围">
+      <option value="official">官网快照</option><option value="">全部客户端条目</option>
+      <option value="active">现役卡</option><option value="reserved">预备卡</option>
+      <option value="spawnable">衍生卡</option><option value="client_only">客户端特有条目</option>
+    </select></div>
+  </div>
+</header>
+<main class="page">
+  <noscript>请用允许本地脚本的浏览器打开此报告。所有统计与筛选均在本机进行。</noscript>
+  <section id="metrics" class="metrics" aria-label="范围统计"></section>
+  <div class="spread scope-line">
+    <span id="basis"></span>
+    <button class="plain" type="button" id="pathsOpen" hidden aria-haspopup="dialog">比较两种走法</button>
+    <button class="plain" id="help" aria-expanded="false" aria-controls="legend">查看统计口径</button>
+  </div>
+  <div class="legend" id="legend" hidden>
+    <p>右上角切换统计范围。下方筛选只改变卡牌列表。客户端清单还包含内部变体，官服目录按已核对的身份统计。</p>
+    <p>已提取表示读到客户端记录。已解析表示读出了指令结构。已生成表示产生了候选规则。可执行表示至少一种局面能重复观察到状态变化，含内部计数和标记。单纯扣费、落位和未命中效果的出牌均不计入。</p>
+    <p>绿色只覆盖已与同版本实战核对的场景。蓝色表示关键调用已解释且离线必测通过。黄色仍有推断，仅供实验。红色表示当前无法执行。多次离线试算不会自动变绿。</p>
+    <p id="observed"></p>
+  </div>
+  <nav class="deck" id="grades" aria-label="按证据等级筛选"></nav>
+  <div class="impact">
+    <select id="mode" aria-label="函数分组"><option value="gaps">高影响缺口</option><option value="pending">未复现卡的缺口</option><option value="deps">共用函数</option><option value="inferred">待生成卡的共用函数候选</option><option value="imports">待生成卡的引擎函数候选</option></select>
+    <div id="top"></div><select id="fn" aria-label="按影响函数筛选"></select>
+  </div>
+  <div class="workspace">
+    <aside class="paper">
+      <div class="filters">
+        <input id="query" type="search" aria-label="搜索卡牌" placeholder="搜卡名、编号或导入码" autocomplete="off">
+        <select id="stage" aria-label="进度与缺口">
+          <option value="">全部进度与缺口</option><option value="control">控制权转移示例</option>
+          <option value="run">可执行的局面</option><option value="trial">有出牌试算记录</option>
+          <option value="triggers">已复现触发效果</option><option value="scenes">已复现追加局面</option>
+          <option value="histories">已复现前置局面下的触发</option><option value="fields">仅复现内部字段变化</option>
+          <option value="actions">已复现动作回调</option><option value="returns">已核对结算数值</option>
+          <option value="choices">已复现选择分支</option><option value="deployment">已核对基础部署</option>
+          <option value="unit">已核对单位行动</option><option value="keyword">已核对关键词差异</option>
+          <option value="innate">补充基础行动对照</option><option value="context">额外事件对照通过</option>
+          <option value="newReceiver">已更新判断对象</option>
+          <option value="guards">已重建入场条件</option><option value="operands">事件参数与边界对照</option>
+          <option value="refresh">已更新调用参数</option><option value="declarations">有原生入口提示</option>
+          <option value="bindings">已核对返回标注</option><option value="related">有卡牌重测关联</option>
+          <option value="isolated">单独测试的入口</option><option value="catalogPaths">完整卡池抽取或额外生成</option>
+          <option value="interventions">手牌创建的触发对照</option><option value="veteran">老练升级与对照</option>
+          <option value="writeCheck">生成后逐次核对返回值</option>
+          <option value="extensions">补全入口后的复测</option>
+          <option value="conditions">新增条件分支与位置</option><option value="queries">出牌条件或伤害预览复测</option>
+          <option value="paired">出牌与跳过效果的对照</option><option value="upgraded">老练触发与双方换位</option>
+          <option value="turnTest">回合交接对照</option><option value="drawTest">抽牌、生成与弃牌对照</option>
+          <option value="currentGraph">无旧版参照 · 指令接齐</option><option value="currentEffect">无旧版参照 · 行动复现</option>
+          <option value="selfDrawTest">自身入手和牌顶变化</option><option value="deckTest">指定牌库实体入手</option>
+          <option value="moveTest">移位和前线变化</option><option value="exitTest">离场、压制和重置</option><option value="summonTest">出牌生成与落位</option>
+          <option value="rebuilt">由新版指令重新对齐</option>
+          <option value="queryReady">单目标查询有对照</option><option value="pairFlow">双目标调用结构</option>
+          <option value="directEntry">已重建独立入口</option><option value="directObserved">入口有独立实验</option>
+          <option value="nativeAny">引擎调用有候选</option><option value="nativeFull">引擎调用均有候选</option>
+          <option value="nativeMissing">引擎输出标注不确定</option>
+          <option value="signatureDirect">共用函数声明匹配</option><option value="signatureAny">共用调用有候选</option>
+          <option value="signatureFull">共用调用均有候选</option><option value="signatureOutput">输出位置待核对</option>
+          <option value="targetedTest">指定目标出牌</option>
+          <option value="progressTest">老练与属性变化</option>
+          <option value="forecastTest">预报选牌与触发</option>
+          <option value="entryTest">入场与其他卡出牌</option>
+          <option value="conditionalTest">条件出牌与分支复算</option>
+          <option value="weatherTest">天气选择与跨回合结算</option>
+          <option value="battlefieldTest">战场生成与能力授予</option>
+          <option value="catalog_deliveryTest">全池选牌与实际入手</option>
+          <option value="catalog_battleTest">全池筛选与战场生成</option>
+          <option value="combatTest">合法交战与触发</option>
+          <option value="handCatalogTest">全池选牌后结算</option>
+          <option value="handTargetTest">手牌选择后结算</option><option value="poolTrace">全池抽选复算</option><option value="poolEffect">抽选后核对实体</option>
+          <option value="randomCall">随机选择调用已对齐</option><option value="randomMaybe">随机选择待确认</option>
+          <option value="priorityMark">优先属性候选</option><option value="poolChanged">预备牌标记影响结果</option>
+          <option value="minimalUnit">基础动作仅需最少字段</option><option value="fallbackHand">可查到基础卡出牌入口</option>
+          <option value="legacyDelta">旧版字段对照有差异</option>
+          <option value="staticAction">基础单位行动试验</option><option value="staticDelta">移除能力后结算变化</option>
+          <option value="paidTest">实际出牌触发</option><option value="paidExile">出牌时读取流亡字段</option>
+          <option value="exileHost">有流亡国家标记</option><option value="choiceReply">选牌、费用与回复</option>
+          <option value="counter">反制、亡语和部署触发</option><option value="counterPlay">已付费并实际拦截</option>
+          <option value="damage">伤害回调双向对照</option><option value="reveal">揭示、情报与洗牌</option>
+          <option value="receivers">需要核对阵营的调用</option><option value="sides">阵营判断双向对照</option>
+          <option value="converted">变换目标与新实例</option><option value="replied">选中手牌后的结算</option>
+          <option value="sources">列表从哪里来</option><option value="sourcePair">同场不同目标或次序</option>
+          <option value="loops">已核对的数组遍历</option><option value="loopDraw">抽牌编号与列表追加</option>
+          <option value="child">无本地指令的生成目标</option><option value="childInputs">采用补充生成证据的卡</option>
+          <option value="offered">已核对完整卡池选牌</option><option value="settled">已核对选牌后结算</option>
+          <option value="picker">已复现多候选选择</option><option value="random">已核对随机或抽牌轨迹</option>
+          <option value="varied">不同种子出现多种结果</option><option value="registry">注册表补充匹配</option>
+          <option value="reaction">已捕获反制触发</option><option value="created">已核对触发后生成</option>
+          <option value="reactionOK">已复现反制结算差异</option><option value="pool">已核对完整卡池读取</option>
+          <option value="response">反制补测与未激活对照</option>
+          <option value="poolOrder">已核对候选顺序</option>
+          <option value="recomputed">选牌入口独立复算</option><option value="queryRng">选牌中的随机取值</option>
+          <option value="tagsOpen">分类标签缺失或数量不符</option><option value="symbols">新卡有两项依据支持的调用</option>
+          <option value="diff">静态字段有变化</option>
+          <option value="rejected">试算未通过</option><option value="gaps">有已定位的函数缺口</option>
+          <option value="identity">身份缺失或冲突</option><option value="extract">未提取</option>
+          <option value="parse">已提取，未解析</option><option value="compile">已解析，未生成</option>
+          <option value="waiting">已生成，未观察到执行结果</option>
+        </select>
+        <div class="spread"><small id="count" role="status"></small><button id="clear" class="plain">重置筛选</button></div>
+      </div>
+      <div id="list" aria-label="卡牌列表"></div>
+    </aside>
+    <article id="detail" class="paper" aria-label="卡牌详情"></article>
+  </div>
+</main>
+<dialog id="pathsDialog" aria-labelledby="pathsTitle">
+  <div class="path-top">
+    <div class="spread"><h2 id="pathsTitle">同一步，两个目标</h2><button type="button" id="pathsClose">关闭</button></div>
+    <div id="pathTrack" class="path-track" role="group" aria-label="按步查看两条走法"></div>
+    <div class="spread">
+      <button type="button" class="plain" id="pathPrev">上一步</button>
+      <button type="button" class="plain" id="pathFork">回到分支点</button>
+      <button type="button" class="plain" id="pathNext">下一步</button>
+    </div>
+    <p id="pathStatus" aria-live="polite"></p>
+  </div>
+  <div class="path-body">
+    <p class="soft">仅核对基础行动。这里展示双方完整测试数据，继承效果尚未确认。</p>
+    <div id="pathResult"></div>
+    <small>支援线按格位排列，名称后为攻击 / 防御。指挥点显示剩余 / 上限。</small>
+    <details><summary>下一步可以做什么</summary><div id="pathOptions"></div></details>
+    <details><summary>测试范围与复算记录</summary><div id="pathFacts"></div></details>
+  </div>
+</dialog>
+<script id="report" type="application/json">@REPORT_DATA@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("report").textContent);
+const norm = s => String(s).normalize("NFKC").toLowerCase().trim();
+const fmt = n => typeof n === "number" ? n.toLocaleString("zh-CN") : "—";
+const grades = {green:"实战核对",blue:"离线通过",yellow:"依赖推断",red:"无法执行"};
+const short = {green:"实战",blue:"离线",yellow:"推断",red:"受阻"};
+const kind = {location:"地点",order:"指令",tank:"坦克",fighter:"战斗机",bomber:"轰炸机",infantry:"步兵",artillery:"炮兵",countermeasure:"反制"};
+const nations = {USA:"美国",Japan:"日本",Soviet:"苏联",Germany:"德国",France:"法国",Britain:"英国",Italy:"意大利",Poland:"波兰",Finland:"芬兰",Anzac:"澳新",Neutral:"中立"};
+const categories = {active:"现役",reserved:"预备",spawnable:"衍生",client_only:"客户端特有"};
+const statuses = {matched:"唯一匹配",missing:"身份缺失",conflict:"身份冲突",choice_required:"需要额外选择",choice_pending:"需要后续选择",missing_ir:"缺少规则",no_play_entry:"缺少出牌入口",manual_override:"跳过专用逻辑",unimplemented:"有未实现的调用",target_guard_missing:"缺少目标检查",no_legal_target:"没有合法目标",play_rejected:"出牌被拒绝",effect_not_observed:"未观察到额外效果",no_effect_calls:"未观察到效果调用",observed_effect:"观察到出牌效果",entry_not_reached:"未到达出牌入口",trace_incomplete:"轨迹不完整",repeat_mismatch:"重跑不一致",dispatch_changed:"修复前后操作有差异",compile_changed:"重建时内容有变化",unsupported_type:"该牌类尚未支持",vm_fault:"指令执行失败",vm_warning:"指令执行中出现警告"};
+Object.assign(statuses,{ambiguous_target_metadata:"目标说明有歧义",local_diagnostic:"局部函数仍需核对",no_named_plaintext_record:"未找到可核对的明文卡牌记录",trace_truncated:"轨迹超过记录上限"});
+const lookup = (dict, key) => Object.hasOwn(dict,key) ? dict[key] : key;
+Object.assign(statuses,{missing_dependency:"缺少必要依赖",experimental_observation:"隔离试验通过",derived_entry_observed:"生成与入场方式吻合",
+  derived_zone_observed:"已复验生成目标和牌区",unresolved_declaration:"关键静态字段已变化",event_not_dispatched:"场景未触发事件",
+  choice_trace_incomplete:"选择后的轨迹仍有缺项",missing_or_multiple_callbacks:"无法确认唯一回应",unbound_input:"缺少可确认的参数",
+  empty_or_invalid_offer:"没有可用选项",not_registered:"未找到触发登记",dependency_trace_incomplete:"衍生目标或事件未核对",
+  choice_read_unverified:"选择值未核实",nested_dispatch:"涉及嵌套触发",event_trace_incomplete:"触发轨迹未核对",
+  unsupported_type:"该局面暂不支持此类型",multiple_dispatches:"多次触发，待拆分",selection_pending:"后续选择未完成"});
+const labels = {allied_front:"我方占领前线",enemy_front:"对方占领前线",support_only:"双方仅有支援单位",empty:"双方空场",
+  OnStartOfTurn:"回合开始",OnEndOfTurn:"回合结束",OnEnterPlay:"进入战场",OnOtherCardEnterPlay:"其他单位入场",
+  OnDestroyed:"被消灭",OnOtherCardDestroyed:"其他卡被消灭",OnSuppressed:"受压制",OnOtherCardSuppressed:"其他卡受压制",
+  OnOtherCardPlayedFromHand:"其他卡从手牌打出",OnBeforeOtherCardPlayedFromHand:"其他卡从手牌打出前",OnLeaveBoardOrOwner:"离场或改变控制方",
+  OnCardReset:"重置",OnOtherCardReset:"其他卡重置",OnOtherCardLeaveBoardOrOwner:"其他卡离场或改变控制方",OnAfterLeaveBoard:"离场后",OnCardLocationMoved:"所在区域变化",
+  OnOtherCardLeaveBoardOrOwner:"其他单位离场或转移",OnOtherCardLocationMoved:"其他卡所在区域变化",OnAfterOtherCardLeaveBoardOrOwner:"其他单位离场或转移后",
+  OnOtherCardDrawnFromDeck:"抽到其他卡",OnOtherCardSpawnedInHand:"手中生成其他卡",OnOtherCardDiscarded:"其他卡被弃掉",
+  OnAttemptedDiscard:"尝试弃牌",OnSuccesfulDiscard:"弃牌成功",OnBeforeOtherCardDestroyed:"其他卡被消灭前"};
+Object.assign(labels,{OnAfterOtherCardGainDefense:"其他卡获得防御后",OnAfterExtraKreditSlotGain:"指挥点上限增加后",
+  OnBeforeOtherCardGainDefense:"其他卡获得防御前",OnOtherCardBecomingVeteran:"其他单位升为老练",
+  OnAfterChangeAttack:"攻击变化后",OnBeforeOtherCardGainDefenseAfterAdd:"增加防御后的调整",
+  OnOtherCardForecasted:"其他卡预报后",OnAfterAttack:"攻击后",OnPlayedFromHand:"从手牌打出"});
+const keywords = {Guard:"守护",Fury:"奋战",Blitz:"闪击",Ambush:"伏击",Smokescreen:"烟幕",Alpine:"山地",Deployment:"部署",Destruction:"亡语"};
+Object.assign(keywords,{Readiness:"行动资格",HeavyArmor:"重甲",Mobilize:"动员",Salvage:"回收",Shock:"冲击"});
+const cost = c => c.cost == null ? "" : c.cost + " 费";
+const label = c => c.title_zh || c.title || c.id || "未命名条目";
+function node(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function put(parent, tag, cls, text) {
+  const el = node(tag, cls, text);
+  parent.append(el);
+  return el;
+}
+function button(parent, cls, text, action, pressed) {
+  const b = put(parent,"button",cls,text);
+  b.type = "button";
+  b.addEventListener("click",action);
+  if (pressed != null) b.setAttribute("aria-pressed",String(pressed));
+  return b;
+}
+function section(title) {
+  const s = put($("detail"),"section","section");
+  put(s,"h3","",title);
+  return s;
+}
+function table(parent, headings, values) {
+  const table = put(put(parent,"div","table-wrap"),"table");
+  const head = put(put(table,"thead"),"tr");
+  for (const text of headings) put(head,"th","",text).scope = "col";
+  const body = put(table,"tbody");
+  for (const cells of values) {
+    const row = put(body,"tr");
+    for (const text of cells) put(row,"td","",text ?? "—");
+  }
+}
+const cards = data.cards;
+const namesById = new Map(cards.map(c=>[c.id,label(c)]));
+for (const [index,c] of cards.entries()) {
+  c.index = index;
+  c.inferred = [...new Set((c.sharedCalls||[]).map(m=>m.name).filter(Boolean))];
+  c.imports = [...new Set((c.nativeCalls||[]).map(m=>m.name).filter(Boolean))];
+  c.search = norm([c.title_zh,c.title,c.id,c.import_id].join(" "));
+}
+let scope = [], visible = [], level = "", page = 0;
+let selected = cards.find(c => c.control && c.control.targets.length > 1) ||
+               cards.find(c => c.executable) || cards[0];
+let ranks = {};
+function metrics() {
+  const field = $("scope").value;
+  scope = cards.filter(c => !field ? !c.outside : (field === "official" ? c.official : c.category === field));
+  const total = scope.length;
+  $("metrics").replaceChildren();
+  for (const [key,title] of [["","当前范围"],["extracted","已提取"],["parsed","已解析"],["compiled","已生成"],["executable","已复现效果"]]) {
+    const n = key ? scope.filter(c => c[key]).length : total;
+    const panel = put($("metrics"),"div","metric");
+    const line = put(panel,"div","spread");
+    put(line,"span","soft",title);
+    put(line,"strong","",fmt(n));
+    if (key==="executable") put(panel,"small","",total ? (100*n/total).toFixed(1)+"% · 至少一项" : "—");
+    const progress = put(panel,"progress");
+    progress.max = total || 1;
+    progress.value = n;
+    progress.setAttribute("aria-label",title + " " + n + " / " + total);
+  }
+  const count = status => fmt(scope.filter(c => c.status === status).length);
+  const cat = data.catalog;
+  $("basis").textContent = "当前范围 · 唯一匹配 " + count("matched") + "　缺失 " + count("missing") +
+    "　冲突 " + count("conflict") + "　｜　基础部署 " + fmt(scope.filter(c=>c.deployment?.ok).length) + " 张";
+  const units = scope.filter(c=>c.unit?.basic);
+  if (units.length) $("basis").textContent += "　｜　其中 "+fmt(units.filter(c=>c.unit.verified.length).length)+" 张核对过关键词差异";
+  if (field === "official" && data.pool?.ordinary_active != null)
+    $("basis").textContent += "　｜　普通现役 " + fmt(data.pool.ordinary_active) + " 张";
+  ranks = {};
+  for (const c of scope) c.pending = c.executable ? [] : c.gaps;
+  for (const mode of ["gaps","pending","deps","inferred","imports"]) {
+    const counts = new Map();
+    for (const c of scope) for (const f of c[mode]) counts.set(f,(counts.get(f)||0)+1);
+    ranks[mode] = new Map([...counts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0])));
+  }
+  gradeButtons();
+  functions("");
+}
+function gradeButtons() {
+  $("grades").replaceChildren();
+  for (const [id,title] of [["","全部等级"],...Object.entries(grades)]) {
+    const total = id ? scope.filter(c => c.grade === id).length : scope.length;
+    const b = button($("grades"),"grade "+id,title,() => {
+      level = level === id ? "" : id;
+      gradeButtons();
+      filter();
+    },level === id);
+    if (id) b.prepend(node("span","dot"));
+    put(b,"strong","",fmt(total));
+  }
+  put($("grades"),"small","","等级只覆盖已测场景，黄色仍需核对。");
+}
+function chooseFunction(mode, fn) {
+  const same = $("mode").value === mode && $("fn").value === fn;
+  $("mode").value = mode;
+  functions(same ? "" : fn);
+  filter();
+}
+function functions(active) {
+  const mode = $("mode").value;
+  const items = ranks[mode];
+  const picker = $("fn");
+  $("top").replaceChildren();
+  picker.replaceChildren(new Option("全部" + (["inferred","imports"].includes(mode) ? "候选" : mode !== "deps" ? "缺口" : "函数") + " · " + items.size, ""));
+  picker.disabled = !items.size;
+  let n = 0;
+  for (const [fn,count] of items) {
+    const caption = fn + " · " + fmt(count) + " 张";
+    picker.add(new Option(caption,fn));
+    if (++n <= 3) button($("top"),"",caption,() => chooseFunction(mode,fn),active === fn).title = caption;
+  }
+  if (!items.size) put($("top"),"small","","当前范围无已定位项目");
+  picker.value = items.has(active) ? active : "";
+}
+const stages = {
+  control:c => c.control, run:c => c.executable, trial:c => c.trial, rejected:c => c.trial && !c.trial.ok,
+  triggers:c => c.triggers?.some(t=>t.ok) || c.histories?.some(t=>t.ok) || c.actions?.some(t=>t.ok), scenes:c => c.scenes?.some(t=>t.ok),
+  actions:c => c.actions?.some(t=>t.ok), returns:c => c.actions?.some(t=>t.confirmedReturn),
+  histories:c => c.histories?.some(t=>t.ok), fields:c => c.fields,
+  choices:c => c.choices?.some(t=>t.ok) || c.picker?.some(t=>t.ok), deployment:c => c.deployment?.ok, diff:c => c.attributes?.diff.length,
+  picker:c => c.picker?.some(t=>t.ok), random:c => c.random?.checked, varied:c => c.random?.varied, registry:c => c.registry,
+  reaction:c => c.reaction?.samples.some(t=>t.trigger), created:c => c.triggers?.some(t=>t.ok && t.status==="derived_event_observed"),
+  reactionOK:c => [c.reaction,c.response].some(r=>r?.samples.some(t=>t.accepted)), response:c=>c.response,
+  pool:c => c.poolRead?.ok, poolOrder:c => c.poolRead?.choice,
+  recomputed:c=>c.independentChoices?.ok,queryRng:c=>c.independentChoices?.paths.some(t=>t.draws.length),
+  tagsOpen:c=>c.tagFields && c.tagFields.status!=="same_count",
+  symbols:c => c.symbols?.exclusive > 0,
+  unit:c => c.unit?.basic || c.innate?.basic, keyword:c => c.unit?.verified.length,
+  innate:c => c.innate, context:c => c.contexts?.some(t=>t.ok),
+  offered:c => c.offers?.some(t=>t.picked), settled:c => c.offers?.some(t=>t.accepted),
+  newReceiver:c=>c.newReceiver?.length, guards:c=>c.guards?.length, operands:c=>c.operands?.length,
+  refresh:c => c.refresh?.length, declarations:c => c.declarations?.entries.length,
+  bindings:c => c.bindings?.length, related:c => c.related, isolated:c => c.isolated?.length,
+  catalogPaths:c => c.catalogPaths?.length,
+  interventions:c => c.interventions?.some(t=>t.accepted), veteran:c => c.veteran,
+  writeCheck:c => c.trial?.writeCheck,
+  extensions:c => c.extensions?.length,
+  conditions:c=>c.conditions?.length,queries:c=>c.queries?.length,
+  paired:c=>c.paid?.paths.length,upgraded:c=>c.upgrades?.paths.length,receivers:c=>c.receivers?.length,
+  currentGraph:c=>!!c.newGraph,currentEffect:c=>c.newGraph?.paths.length,
+  selfDrawTest:c=>c.selfDraw?.paths.length,deckTest:c=>c.deckDraw?.paths.length,
+  moveTest:c=>c.movement?.paths.length,randomCall:c=>c.randomNames?.confirmed.length,
+  randomMaybe:c=>c.randomNames?.suggested.length,priorityMark:c=>c.randomNames?.priority,
+  queryReady:c=>c.queryCheck?.verified,pairFlow:c=>c.pairCheck,
+  directEntry:c=>c.directEntries?.length, directObserved:c=>c.directEntries?.some(t=>t.state==="observed"),
+  rebuilt:c=>c.recovered?.length,nativeAny:c=>c.imports.length,
+  nativeFull:c=>c.imports.length&&c.nativeCalls.every(t=>t.name),nativeMissing:c=>c.nativeCalls?.some(t=>!t.consensus),
+  signatureDirect:c=>c.sharedCalls?.some(t=>t.name&&t.status==="declaration"),
+  signatureAny:c=>c.inferred.length,signatureFull:c=>c.inferred.length&&c.sharedCalls.every(t=>t.name),
+  signatureOutput:c=>c.sharedCalls?.some(t=>t.status==="adapter_required"),
+  targetedTest:c=>c.targeted?.paths.length,
+  progressTest:c=>c.progress?.paths.length,
+  forecastTest:c=>c.forecast?.paths.length,
+  entryTest:c=>c.entry?.paths.length,
+  conditionalTest:c=>c.conditional?.paths.length,
+  weatherTest:c=>c.weather?.paths.length,
+  battlefieldTest:c=>c.battlefield?.paths.length,
+  catalog_deliveryTest:c=>c.catalog_delivery?.paths.length,
+  catalog_battleTest:c=>c.catalog_battle?.paths.length,
+  combatTest:c=>c.combat?.paths.length,handCatalogTest:c=>c.handCatalog?.paths.length,handTargetTest:c=>c.handTarget?.paths.length,exitTest:c=>c.exit?.paths.length,summonTest:c=>c.summon?.paths.length,
+  poolTrace:c=>c.poolSpawn?.compared,poolEffect:c=>c.poolSpawn?.paths.length,poolChanged:c=>c.poolSpawn?.different,
+  minimalUnit:c=>c.nativeParent?.matches,fallbackHand:c=>c.nativeParent?.hands,
+  legacyDelta:c=>c.nativeParent?.differences||c.nativeParent?.sensitive.length,
+  staticAction:c=>c.basicUnit?.total,staticDelta:c=>c.basicUnit?.changes.length,
+  turnTest:c=>c.turn?.paths.length,drawTest:c=>c.draw?.paths.length,paidTest:c=>c.paidObserver?.paths.length,
+  paidExile:c=>c.paidObserver?.paths.some(t=>t.activation.includes("exile")),exileHost:c=>!!c.exileHost,choiceReply:c=>c.selectionReplies?.total,
+  counter:c=>c.counter?.paths.length,counterPlay:c=>c.counter?.paths.some(t=>t.intercepted),
+  damage:c=>c.damage?.paths.length,reveal:c=>c.reveal?.paths.length,
+  converted:c=>c.conversions?.paths.length,replied:c=>c.replies?.paths.length,sides:c=>c.sidePairs?.total,
+  sources:c=>c.arraySources?.length,sourcePair:c=>c.arraySources?.some(t=>t.differentSet||t.differentOrder),
+  loops:c=>c.loops?.some(s=>s.repeat),loopDraw:c=>c.loops?.some(s=>s.draws.length),
+  child:c=>c.child,childInputs:c=>c.childInputs?.length,
+  gaps:c => c.gaps.length, identity:c => c.status !== "matched", extract:c => !c.extracted,
+  parse:c => c.extracted && !c.parsed, compile:c => c.parsed && !c.compiled,
+  waiting:c => c.compiled && !c.executable
+};
+function filter() {
+  const query = norm($("query").value), fn = $("fn").value, mode = $("mode").value;
+  const test = stages[$("stage").value];
+  visible = scope.filter(c => (!level || level === c.grade) && (!["pending","inferred","imports"].includes(mode) || c[mode].length)
+    && (!fn || c[mode].includes(fn))
+    && (!test || test(c)) && (!query || c.search.includes(query)));
+  if (!visible.includes(selected)) selected = visible[0];
+  if (visible.indexOf(selected) >= 60) visible = [selected,...visible.filter(c => c !== selected)];
+  page = 0;
+  $("list").replaceChildren();
+  $("list").scrollTop = 0;
+  $("count").textContent = fmt(visible.length) + " / " + fmt(scope.length) + " 张";
+  if (!visible.length) put($("list"),"p","empty","没有符合这些条件的卡牌。");
+  appendRows();
+  detail();
+}
+function appendRows() {
+  const list = $("list");
+  const items = visible.slice(page,page+60);
+  for (const c of items) {
+    const item = button(list,"card spread","",() => {
+      selected = c;
+      const old = list.querySelector("[aria-current=true]");
+      if (old) old.removeAttribute("aria-current");
+      item.setAttribute("aria-current","true");
+      detail();
+      if ($("detail").getBoundingClientRect().top < 0 || window.innerWidth <= 720) {
+        $("detail").scrollIntoView({block:"start"});
+      }
+    });
+    item.dataset.row = String(c.index);
+    if (selected === c) item.setAttribute("aria-current","true");
+    const name = put(item,"span");
+    put(name,"b","",label(c));
+    put(name,"small","",[lookup(nations,c.faction),lookup(kind,c.kind),cost(c)].filter(Boolean).join(" · ") || c.id);
+    put(item,"span","badge "+c.grade,short[c.grade]);
+    item.title = c.id;
+  }
+  page += 60;
+  if (page < visible.length) {
+    const more = button(list,"more plain","加载更多 · 还有 " + fmt(visible.length-page) + " 张",() => {
+      more.remove();
+      appendRows();
+    });
+  }
+}
+function zone(state) {
+  if (!state) return "—";
+  return lookup({hand:"手牌",discard:"弃牌堆",board:"战场",deck:"牌库",support:"支援阵线",front:"前线",frontline:"前线",other:"其他"},
+                String(state.zone||"").toLowerCase()) || "—";
+}
+function calls(parent, title, methods, total) {
+  if (!methods.length) return;
+  const block = put(parent,"details");
+  put(block,"summary","",title + " · " + fmt(total ?? methods.length));
+  const list = put(block,"ol","mono");
+  for (const method of methods) {
+    put(list,"li","",Array.isArray(method) ? "段 " + method[0] + " / " + method[1] + "　" + method[2] : method);
+  }
+  if (total > methods.length) put(block,"small","","仅展示前 " + methods.length + " 项。");
+}
+function controlCase(c) {
+  const x = c.control, m = x.matrix;
+  const s = section("控制权转移 · 普通单位示例");
+  const order = x.trace.map(t => t.target).filter(Boolean);
+  const roles = x.targets.map(r => lookup({friendly_unit:"友方单位",enemy_unit:"敌方单位"},r));
+  put(s,"p","soft","选取 " + (roles.join(" + ")||"未记录") + "　·　转移顺序 " + (order.join(" → ")||"未记录"));
+  const describe = (title,state) => {
+    const owner = state.actor || 1;
+    function places(line) {
+      return (state.units || []).filter(u => u.location === line).sort((a,b) => a.slot-b.slot)
+        .map(u => (line === 7 ? (u.owner === owner ? "我方 " : "敌方 ") : "") + u.id + " · 格 " + u.slot).join("，") || "—";
+    }
+    return [title,fmt(state.kredits),zone(state),places(owner===1?5:6),places(owner===1?6:5),places(7)];
+  };
+  const steps = [];
+  if (x.before) steps.push(describe("出牌前",x.before));
+  for (const t of x.trace) if (t.state) {
+    const title = t.fn === "PlayCard" ? "打出指令" : t.target ? "转移 " + t.target : t.fn;
+    steps.push(describe(title,t.state));
+  }
+  if (!x.trace.length && x.after) steps.push(describe("结算后",x.after));
+  if (steps.length) table(s,["步骤","指挥点","牌区","我方支援","敌方支援","前线"],steps);
+  if (m.boards != null) put(s,"p","soft","离线核对 " + fmt(m.boards) + " 个局面　·　可出牌 " +
+      fmt(m.ok) + "　·　拒绝 " + fmt(m.illegal) + "　·　另测 " + fmt(x.illegal) + " 组非法输入");
+  calls(s,"本例的检查与调用顺序",x.calls,x.n_calls);
+}
+function trialSection(t) {
+  const s = section("普通出牌试算");
+  const facts = [lookup(statuses,t.status)];
+  if (typeof t.repeatable === "boolean") facts.push(t.repeatable ? "同一局面重跑一致" : "重跑不一致");
+  if (typeof t.same === "boolean") facts.push(t.same ? "调整前后操作一致" : "调整前后操作有差异");
+  put(s,"p","soft",facts.filter(Boolean).join("　·　"));
+  const values = [];
+  for (const [name,state] of [["出牌前",t.before],["试算后",t.after]]) {
+    if (state) values.push([name,fmt(state.kredits),zone(state),fmt(state.n)]);
+  }
+  if (values.length) table(s,["阶段","指挥点","牌区","场上单位数"],values);
+  if (t.changes.length) put(s,"p","soft",t.changes.join("　·　"));
+  if (t.writeCheck) put(s,"p","soft","按实际实例逐次核对 "+t.writeCheck.count+
+    " 次未被读取的返回值。使用两个不同值时，动作、生成对象和最终位置都相同。涉及实例 "+
+    t.writeCheck.owners.map(n=>"#"+n).join("、")+"。");
+  if (t.labelProjection) put(s,"p","soft","仅在不向外部对象发出通知的条件下核对数字标签。单独显示变化不计作效果。");
+  calls(s,"目标与条件检查",t.guard);
+  calls(s,"出牌调用顺序",t.calls,t.n_calls);
+  calls(s,"结算事件",t.events);
+  if (t.truncated) put(s,"small","","原始试算轨迹有截断。");
+}
+const historyLabels = {after_entry:"入场后", after_play:"打出后", from_hand:"从手牌打出", in_hand:"留在手牌中",
+  opponent:"对手回合",order:"友方指令",opponent_order:"对手指令",fighter:"战斗机入场",previous_turn:"前一回合入场",
+  frontline:"位于前线",injured:"受损局面",normal:"基础局面",effect:"卡牌效果",fight:"交战",low:"低数值",high:"高数值",
+  hq:"对方总部",opponent_hq:"我方总部",hand:"手牌",turn_draw:"回合抽牌",tank:"坦克",air:"空中单位",
+  armored:"重甲单位",receiver:"接收方",support:"支援阵线"};
+Object.assign(labels,{OnMoveToFrontline:"进入前线",OnOtherCardMoveToFrontline:"其他单位进入前线",
+  OnAfterAttack:"攻击后",OnBeforeAttack:"攻击前",OnOtherCardAttacks:"其他单位攻击",OnAfterOtherCardAttacks:"其他单位攻击后",
+  OnBeforeOtherCardAttacks:"其他单位攻击前",OnSurvivedCombat:"战斗后存活",OnOtherCardSurvivedCombat:"其他单位战斗后存活",
+  OnCounterMeasureTriggered:"反制触发",OnDestructionEffectTriggered:"亡语触发",OnDeploymentEffectTriggered:"部署触发",
+  OnCardRevealed:"本卡被揭示",OnIntelTriggered:"情报触发",OnDeckShuffled:"洗牌后",OnDealDamageAddDamageAfterCalc:"伤害计算后调整",
+  OnCardDealDamage_ModifyDamageDealt:"修改本卡伤害",OnOtherCardDealDamageAddDamage:"调整其他卡伤害",
+  OnOtherCardDealDamageAddDamageAfterCalc:"计算后再调整伤害",OnCardDealDamage:"造成伤害",OnOtherCardDealDamage:"其他卡造成伤害",
+  OnReceiveDamage:"受到伤害",OnOtherCardReceiveDamage:"其他卡受到伤害",OnCardDrawnFromDeck:"抽到本卡",
+  OnAfterDeckChanged:"牌库发生变化后",OnCardSpawnedInHand:"本卡生成到手中",OnOtherCardCreatedAlterCard:"其他卡创建时修改",
+  OnOtherCardDrawnFromDeck:"抽到其他卡",OnOtherCardSpawnedInHand:"手中生成其他卡",OnAfterExtraKreditSlotGain:"获得额外指挥点槽后",
+  OnPincerEffectApplied:"施加夹击",OnPincerEffectReceived:"获得夹击",OnPincerEffectRemoved:"移除夹击",
+  OnAfterGainDefense:"增加防御后",OnAfterOtherCardGainDefense:"其他单位增加防御后",OnAfterOtherCardChangeAttack:"其他单位攻击力变化后",
+  OnOtherCardKreditCostChanged:"其他卡费用变化",OnFullyRepaired:"完全修复",OnOtherCardFullyRepaired:"其他单位完全修复",
+  OnGainMobilize:"获得动员",OnOtherCardDiscarded:"弃置其他卡",OnBecomingVeteran:"成为老兵"});
+Object.assign(statuses,{unverified_dependency:"相关规则待核对",unverified_trace:"执行轨迹待核对",
+  return_experiment_failed:"改变返回值后未能复核",unknown_source_marker:"来源卡附带未核实的字段",
+  no_effect:"未观察到额外效果",ambiguous_receiver:"调用对象的阵营待确认",action_incomplete:"动作证据不完整",setup_entry_not_reached:"前置入口未执行",setup_no_legal_target:"前置动作没有合法目标",
+  setup_subject_left_board:"前置动作后已离场",setup_choice_pending:"前置选择待处理",setup_play_rejected:"前置动作未被接受"});
+Object.assign(historyLabels,{reference:"初始对照",tank:"坦克",enemy_tank:"对方坦克",fighter:"战斗机",
+  enemy_fighter:"对方战斗机",guard:"守护单位",bomber:"轰炸机",order_left:"左侧指令",enemy_order_left:"对方左侧指令",left:"左侧",
+  hand_mixed:"手牌混合",method6:"入场方式 6",from_hand_mixed:"从手牌入场",own_front:"我方占领前线",
+  enemy_front:"对方占领前线",wounded:"受伤单位",active_enemy:"对方行动",blitz:"闪击",alpine:"山地"});
+function paths(title, rows) {
+  if (!rows?.length) return;
+  const s = section(title + " · " + rows.filter(x=>x.ok).length + " / " + rows.length);
+  for (const t of rows) {
+    const d = put(s,"details");
+    const label = (t.scene ? lookup(historyLabels,t.scene) + " · " : "") + lookup(labels,t.title);
+    put(d,"summary","",(t.ok ? "✓ " : "") + label + "　" + (t.ok ? "局面复现" : lookup(statuses,t.status)));
+    const tags = [t.reached ? "已进入效果" : "未确认入口",t.repeatable ? "同种子一致" : "未确认重复性"];
+    if (t.target != null) tags.push("目标 " + t.target);
+    if (t.accepted != null) tags.push(t.accepted ? "选择已确认" : "选择待核对");
+    if (t.fields) tags.push("仅内部字段");
+    if (t.setup != null) tags.push(t.setup ? "前置局面已就绪" : "前置条件未确认");
+    if (t.setupTarget != null) tags.push("前置目标 " + t.setupTarget);
+    if (t.local) tags.push("独立函数入口");
+    if (t.title !== label && !cannedScene(t.title)) tags.push(t.title);
+    put(d,"p","soft",tags.join(" · "));
+    if (t.notes) put(d,"p","soft",t.notes+(t.paired ? "。已比对跳过本次回调的同一局面。" : ""));
+    if (t.inputAmount != null && t.settledAmount != null) {
+      put(d,"p","", (t.confirmedReturn ? "已核对" : "本次观测") + "　输入 " + t.inputAmount +
+        " → 最终 " + t.settledAmount + "　来源 " + t.dealerId + "，目标 " + t.receiverId);
+      if (t.assigned?.length) put(d,"p","soft",t.assigned.join("　·　"));
+    }
+    if (t.changes.length) put(d,"p","",t.changes.join("　·　"));
+    if (t.missing?.length) put(d,"p","soft",(t.matched ? "保留原始诊断　" : "待核对　") + t.missing.join(" · "));
+    if (t.setupCalls?.length) calls(d,"前置动作，不计入这次触发",t.setupCalls);
+    calls(d,"本路径调用顺序",t.calls,t.n_calls);
+  }
+}
+for (const key of ["empty","allied_front","enemy_front","support_only"]) labels["entry-"+key] = "生成测试 · "+labels[key];
+function cannedScene(title) { return ["empty","allied_front","enemy_front","support_only"].includes(title.replace(/^entry-/,"")); }
+function reactionSection(r,extra=false) {
+  const box = section(extra ? "反制补测与未激活对照" : "反制与未激活对照");
+  if (r.issue) { put(box,"p","soft","暂未复测　"+r.issue); return; }
+  if (extra) put(box,"p","soft","保留原始诊断。补测分别核对两次原始结算、两种临时返回值和一次重复执行。");
+  put(box,"p","soft",r.toggled ? "激活扣除 " + fmt(r.cost) + " 点，取消退回 " + fmt(r.refund) +
+    " 点。触发轨迹单独统计，返回值仍待核对。" : "本局面未确认激活或退费。");
+  const situations = {unit:"打出单位",order:"打出指令",expensive_order:"高费指令",second_order:"第二条指令",
+    third_order:"第三条指令",covert:"打出隐蔽单位",deployment:"部署",move:"进入前线",attack_unit:"单位交战",
+    attack_hq:"攻击总部",lethal_hq:"总部受致命伤害",survive:"交战后存活",damage:"造成伤害",draw:"抽牌",
+    destroy_ally:"我方单位被消灭",destroy_enemy:"对方单位被消灭",destroy_with_allies:"友军在场时被消灭",
+    end:"回合结束",start:"回合开始"};
+  for (const path of r.samples) {
+    const d = put(box,"details");
+    put(d,"summary","",lookup(situations,path.scene)+" · "+(path.accepted ? "复现额外效果" :
+      path.trigger ? "观察到触发" : path.control ? "未触发" : "对照未确认"));
+    put(d,"p","soft",(path.control ? "未激活对照无触发" : "缺少匹配对照")+
+      (path.trigger && path.effect ? " · 其他状态也有差异" : ""));
+    if (path.methods.length) put(d,"p","mono",path.methods.join(" → "));
+    if (path.accepted && path.changes.length) put(d,"p","soft","激活后的差异　"+path.changes.map(k=>lookup({
+      kredits:"指挥点",resources:"资源",units:"场上单位",hq:"总部",hands:"手牌",decks:"牌库",
+      discards:"弃牌",prevented_draw:"取消抽牌",hand_cost:"手牌费用"},k)).join("、"));
+    if (path.accepted && path.created) put(d,"p","soft","生成或转换　"+(namesById.get(path.created)||path.created));
+    if (extra && path.accepted && path.reads) put(d,"p","soft","核对 "+path.reads+" 个返回值。"+
+      (path.rolled ? "随机候选与结果已核对。" : ""));
+    if (path.accepted) put(d,"p","soft","缺失的返回值未被后续读取。换用两个不同值并重跑，结算与调用顺序相同。");
+    if (path.missing.length) put(d,"p","soft","原始诊断　"+path.missing.join(" · "));
+  }
+}
+function offersSection(offers) {
+  const box = section("完整卡池选牌与结算");
+  put(box,"p","soft","在空牌库、费用刚好足够的局面下逐一选取。每个种子重新筛选候选，按同样顺序重跑。");
+  const issues = {unresolved_dependencies:"依赖未核对",incomplete_dispatch:"回调不完整",
+    extra_spawn_out_unverified:"额外生成的返回值待核对",custom_ability_duration_unverified:"持续时间待核对",
+    additional_randomness:"后续有额外随机操作",no_natural_selector:"本次出牌没有进入选择",
+    unknown_trigger_registration:"触发注册未确认",unknown_custom_name:"自定义名称未确认",
+    unconfirmed_static_fields:"静态属性待核对",uncompiled_dependency:"依赖未生成"};
+  const reason = xs=>xs.map(k=>lookup(issues,k)).join("、");
+  const name = k => namesById.get(k)||k;
+  for (const seed of new Set(offers.map(t=>t.seed))) {
+    const records = offers.filter(t=>t.seed===seed);
+    const d = put(box,"details");
+    put(d,"summary","","种子 "+seed+" · "+records.filter(t=>t.accepted).length+"/"+records.length+" 条结算核对通过");
+    table(d,["位置","选中","已确认","缺项"],records.map(t=>[t.index+1,name(t.selected)||"—",
+      t.accepted?"结算":t.delta?"局面变化":t.created?"生成":t.picked?"选择":"无",reason(t.issues)||"—"]));
+    for (const t of records) for (const [id,missing] of t.dependencies)
+      put(d,"p","soft",name(id)+"　"+reason(missing));
+  }
+}
+function detail() {
+  const card = $("detail");
+  card.replaceChildren();
+  const c = selected;
+  if (!c) {
+    put(card,"h2","empty","当前范围没有可展示的卡牌");
+    button(card,"more plain","清空所有筛选",reset);
+    return;
+  }
+  const intro = put(card,"div","intro");
+  const top = put(intro,"div","spread");
+  const who = put(top,"div");
+  put(who,"h2","",label(c));
+  put(who,"div","meta",[c.title_zh && c.title,c.id,c.import_id && "导入码 "+c.import_id].filter(Boolean).join("　·　"));
+  put(top,"span","badge "+c.grade,grades[c.grade]);
+  const stats = [lookup(nations,c.faction),lookup(kind,c.kind),cost(c),lookup(categories,c.category),c.edition];
+  if (c.attack != null && c.defense != null) stats.push("攻防 " + c.attack + "/" + c.defense);
+  if (c.operation_cost != null) stats.push("行动费 " + c.operation_cost);
+  if (c.exileHost) stats.push("流亡国家 "+lookup(nations,c.exileHost)+"（字段已核对）");
+  put(intro,"p","soft",stats.filter(Boolean).join("　·　"));
+  put(intro,"p","reason "+c.grade,lookup(statuses,c.reason) || "暂无额外说明");
+  const pipeline = put(intro,"div","tags");
+  for (const [k,t] of [["extracted","提取"],["parsed","解析"],["compiled","生成候选"],["executable","执行"]]) {
+    put(pipeline,"span","state"+(c[k] ? " done" : ""),(c[k] ? "✓ " : "未")+t);
+  }
+  if (c.control && !c.compiled) put(pipeline,"span","soft","此例通过共用机制单独运行。");
+  if (c.control) controlCase(c);
+  if (c.receivers?.length) {
+    const s=section("需要核对阵营的调用");
+    put(s,"p","soft","指定目标可能与来源卡处在不同阵营。已单独隔离实际经过这些指令的试算，其他入口分别核对。");
+    table(s,["位置","调用","所在函数"],c.receivers.map(t=>[t.pc,t.method,t.body||"主流程"]));
+    for (const t of c.receiverSites||[]) put(s,"p","soft",lookup(labels,t.entry)+" · 位置 "+t.pc+
+      " 的结果传给 "+t.consumer+"，在 "+t.conflicts+" 个对照中出现差异。");
+  }
+  if (c.sidePairs?.total) {
+    const g=c.sidePairs, n=g.counts, s=section("阵营判断 · "+fmt(g.total)+" 对局面");
+    s.classList.add("side-table");
+    put(s,"p","soft","同一局面分别以来源卡和指令指定单位的当前控制方判断对方。"+
+      (n.effect ? "仅计入非致死的离线结算。阵营解释仍需核对。" : "仅观察到分支变化，满员时的标记由测试预设。未核实召唤。"));
+    put(s,"p","",["结算改变 "+(n.effect||0),"仅分支改变 "+(n.branch||0),"仅判断改变 "+(n.guard_only||0),
+      "读取相同 "+(n.same_side||0),"未走到 "+(n.skipped||0)].join("　·　"));
+    const situations={opposing_unit:"对方单位",opposing_hq:"对方总部",own_unit:"己方单位",own_hq:"己方总部",
+      no_target:"无目标",opposing_hand:"对方手牌",insufficient:"费用不足",control_change:"单位易主",
+      other_active:"易主且对方行动",own_full:"己方单位，阵线满员",opposing_full:"对方单位，阵线满员",
+      own_unlinked:"己方无标记",opposing_unlinked:"对方无标记"};
+    function describe(t,arm) {
+      if (t.kind==="branch") return arm.active ? "行动方相同" : "行动方不同";
+      const cost="剩 "+arm.kredits[t.owner-1]+" 费";
+      if (!arm.played) return "拒绝，"+cost;
+      return cost+"，"+arm.damage.map(d=>(d.target===1?"第 1 方总部":d.target===41?"第 2 方总部":"实例 "+d.target)+
+        " 防御 "+d.before+" → "+d.after).join("、");
+    }
+    for (const [i,t] of g.cases.entries()) {
+      const d=put(s,"details");
+      d.open=i===0;
+      put(d,"summary","","第 "+t.owner+" 方 · "+lookup(situations,t.label)+" · "+(t.kind==="effect"?"伤害变化":
+        t.kind==="branch"?"分支变化":"仍拒绝出牌"));
+      put(d,"p","soft","指定实例 "+(t.subject||"无")+"，第 "+t.active+" 方行动。数字序列按调用顺序列出所取的阵营。");
+      table(d,["依据","读取阵营","结果"],[["来源卡",t.original.sides.join("、"),describe(t,t.original)],
+        ["指定单位",t.candidate.sides.join("、"),describe(t,t.candidate)]]);
+    }
+  }
+  if (c.replies) {
+    const g=c.replies,s=section("选中手牌后的结算 · "+fmt(g.paths.length)+" / "+fmt(g.total));
+    put(s,"p","soft","编号区分同名卡。每次保留相同的出牌、候选列表和选择，只跳过选择后的效果做对照。"+
+      (g.empty==="guard_rejected" ? "没有可选手牌时，出牌被拒绝且状态不变。" :
+       g.empty==="zero_ignored" ? "空列表返回的编号 0 已排除。" : "空列表待核对。"));
+    for(const [i,t] of g.paths.entries()) {
+      const d=put(s,"details");
+      d.open=i===0;
+      put(d,"summary","","候选 "+t.offered.join("、")+" · 选择 "+t.selected+" · 消耗 "+t.paid+" 指挥点");
+      put(d,"p","",t.fields?"仅确认写入内部字段。":t.changes.join("　·　")||"发生变化的实例　"+t.ids.join("、"));
+      put(d,"p","soft","选牌后进入位置 "+t.entry+"，重复结算一致。");
+      calls(d,"回复前后的调用顺序",t.methods,t.total);
+    }
+  }
+  if (c.selectionReplies) {
+    const g=c.selectionReplies;
+    const s=section("选牌、费用与回复 · "+fmt(g.picks)+" 次选中");
+    put(s,"p","soft","两方合计 "+fmt(g.total)+" 个局面，实际出牌 "+fmt(g.played)+" 次。下方列出一侧的局面。只核对本次选择和生成。");
+    for(const [i,t] of g.paths.entries()){
+      const d=put(s,"details");
+      d.open=i===0;
+      const state=t.played?"出牌消耗 "+t.paid+" 指挥点":t.local?"直接查询":t.available<t.cost?"费用不足":"未打出";
+      put(d,"summary","",state+" · "+(t.options.length?"候选数 "+t.options.join(" → "):"未进入选牌"));
+      put(d,"p","soft","可用 "+t.available+" → "+t.remaining+" 指挥点"+(t.clean?"":"，当前结论仅限本次观察"));
+      for(const picked of t.chosen){
+        put(d,"p","",(namesById.get(picked.name)||picked.name)+" · 新实例 "+picked.created_id+
+          (picked.callback?" · 已进入选择回复":" · 已核对生成"));
+        if(picked.base_cost!==picked.final_cost || picked.base_operation!==picked.final_operation){
+          put(d,"p","soft","费用 "+picked.base_cost+" → "+picked.final_cost+
+            "　行动费 "+picked.base_operation+" → "+picked.final_operation);
+        }
+      }
+    }
+  }
+  if(c.newGraph){
+    const g=c.newGraph,s=section("新版独立生成 · "+g.instructions+" 条指令");
+    put(s,"p","soft","这张卡没有旧版程序参照。入口名称和部分参数仍依赖其他卡的对照。");
+    put(s,"p","",g.entries.map(e=>e==="GetChooseSpawnCards"?"生成选项":lookup(labels,e)).join(" · "));
+    put(s,"p","",g.cases+" 个局面中，"+g.accepted+" 个核到额外效果，"+g.negative+" 个正确拒绝，"+g.isolated+" 个隔离。");
+    if(g.gaps.length){
+      const problems={hand_capacity:"手牌容量边界",row_capacity:"阵线容量超限",
+        requested_slot_occupied:"指定格位冲突",child_program_unresolved:"衍生卡程序未接齐"};
+      put(s,"p","soft","隔离原因可重叠。"+g.gaps.map(x=>lookup(problems,x.code)+" "+x.cases).join(" · "));
+    }
+    if(g.unresolved.length) put(s,"p","soft","未接齐的衍生卡有 "+g.unresolved.map(n=>namesById.get(n)||n).join("、"));
+    if(g.paths.length) put(s,"p","soft","每组交换双方后均通过。下方展示我方视角。");
+    const layout={empty:"基础局面",offset:"总部位置改变",occupied:"阵线已有两单位",exact:"费用刚好",
+        front_edge:"前线只剩一格",own_full:"我方支援已满",other_full:"对方支援已满",hand_edge:"手牌已满"};
+    const zone={3:"我方手牌",4:"对方手牌",5:"我方支援",6:"对方支援",7:"前线",8:"弃牌区"};
+    for (const [i,t] of g.paths.entries()){
+      const d=put(s,"details"); d.open=i===0;
+      const branch=t.usesChoice?" · 选项 "+(t.option+1):t.selected.length?" · 第 "+(t.pick+1)+" 项":"";
+      put(d,"summary","",lookup(labels,t.event)+branch+" · "+lookup(layout,t.layout));
+      put(d,"p","","指挥点 "+t.before+" → "+t.after+"。本卡进入"+lookup(zone,t.source.zone)+
+        (t.source.zone===8?"。":"第 "+(t.source.slot+1)+" 位。"));
+      if(t.created.length) table(d,["生成对象","实例","牌区和位置"],t.created.map(o=>[
+          namesById.get(o.name)||o.name,o.id,lookup(zone,o.zone)+" · "+(o.slot+1)]));
+      if(t.drawn.length) put(d,"p","","抽入牌库原有实例 "+t.drawn.map(z=>z.id).join("、"));
+      if(t.returned) put(d,"p","","本卡从前线回到手中。");
+      for(const hit of t.damage) put(d,"p","",(hit.id===1?"我方":"对方")+"总部受到 "+hit.amount+" 点伤害。");
+      if(t.ids || t.absent) put(d,"p","soft","旧内核返回对象或缺少返回值。临时转换后，本次局面与原始结算一致。");
+      calls(d,"实际调用顺序",t.methods,t.methods.length);
+      put(d,"p","soft","执行位置 "+t.positions.join(" → "));
+    }
+  }
+  if(c.nativeParent){
+    const x=c.nativeParent,s=section("父类与空程序对照 · "+fmt(x.paired)+" / "+fmt(x.cases));
+    put(s,"p","soft","当前卡没有本地函数。是否出现缺卡提示，无法单独证明它继承了哪些效果。");
+    if(x.matches) put(s,"p","","最少字段的基础动作与旧表对照一致。完整能力尚未核实。");
+    if(x.base) put(s,"p","",x.hands?"内核可查到基础卡「"+(namesById.get(x.base)||x.base)+"」的出牌入口，已隔离。":
+      "已单独检查基础卡「"+(namesById.get(x.base)||x.base)+"」的入口。");
+    if(x.shared.length) calls(s,"可能回退到的基础卡入口",x.shared,x.shared.length);
+    if(x.differences) put(s,"p","","使用旧表后，"+x.differences+" 个行动局面出现差异。");
+    const fields={enemy:"敌方指令选取",hit:"攻击总部",selected:"随机选取",can_move_and_attack_in_same_turn:"同回合移动与攻击"};
+    if(x.sensitive.length) put(s,"p","soft","旧版自定义字段会影响 "+x.sensitive.map(v=>lookup(fields,v)).join("、")+"。尚未应用到现版。");
+  }
+  if (c.basicUnit) {
+    const x=c.basicUnit,s=section("基础单位行动试验 · "+fmt(x.matched)+" / "+fmt(x.total));
+    if(x.total){
+      put(s,"p","",fmt(x.strikes)+" 次攻击，"+fmt(x.controls)+" 个单独移除能力的对照。");
+      const abilities={...keywords,HeavyArmor:"重甲",Shock:"突击",Mobilize:"动员",Salvage:"缴获",
+        cantBePinned:"免疫压制",cantBeSuppressed:"免疫沉默",cantRetreat:"不能撤退",CantLoseShock:"保持突击",
+        excess:"过量伤害",lethal:"致命",cipher:"密码",target_tax:"目标附加费用",legacy_bond:"旧版标签"};
+      if(x.changes.length) put(s,"p","","移除后结算变化的能力有 "+x.changes.map(k=>lookup(abilities,k)).join("、")+"。");
+      put(s,"p","soft","仅验证所列基础动作。未载入卡牌事件程序，不能确认全部继承效果。");
+    } else put(s,"p","soft","存在额外声明或事件依赖，暂未纳入基础行动测试。");
+  }
+  if(c.recovered?.length) {
+    const block=section("新版指令重新对齐");
+    const desc={integer_format:"按当前整数和模板还原文本",event_blocks:"按本地入口和跳转重排事件段",
+      return_slot:"由所有返回路径确认布尔输出",self_destination:"按下一步读回值确认自身字段",
+      unreferenced_empty_body:"隔离没有调用者的空函数",vector_literal:"还原三个浮点分量"};
+    for(const t of c.recovered){
+      put(block,"p","","函数段 "+t.routine+"，位置 "+t.pc+"。"+lookup(desc,t.kind)+"。");
+      if(t.omitted.length) put(block,"p","soft","当前已对齐 "+t.copies+" 条指令，未沿用旧判断及效果 "+t.omitted.join("、")+"。");
+      if(t.arguments) put(block,"p","soft","按实际写入重建 "+t.arguments+" 个整数参数。");
+    }
+    put(block,"p","soft","仍属候选。未用这些结果训练其他卡的函数识别。");
+  }
+  if(c.queryCheck) {
+    const g=c.queryCheck, s=section("单目标准入判断");
+    put(s,"p","soft","直接查询目标条件。未检查费用、打出或后续效果。"+g.support+" 张其他卡提供同类结构。");
+    if(g.rows.length) {
+      put(s,"p","",g.samples+" 次双向查询，空目标拒绝 "+g.empty+" 次。"+(g.verified?"":"非空目标未同时观察到允许与拒绝。"));
+      const at=(owner,type)=>g.rows.some(q=>q.owner===owner&&q.kind===type&&q.ok)?"允许":"拒绝";
+      table(s,["目标","我方","对方"],[...new Set(g.rows.map(q=>q.kind))].map(type=>[lookup(kind,type),at("ally",type),at("enemy",type)]));
+      if(g.restored) put(s,"p","soft","查询后已还原临时写入的字段。");
+    } else put(s,"p","soft","缺少可独立核对的目标输入。");
+    calls(s,"使用的函数候选",g.methods,g.methods.length);
+  }
+  if(c.pairCheck) {
+    const g=c.pairCheck, s=section("双目标调用结构");
+    put(s,"p","",(g.full?"外层入口":"局部路径")+"已对齐 "+g.paths+" 种分支结果，仍有 "+g.missing+" 处内部调用待确认。");
+    put(s,"p","soft","只追踪条件和返回位置，尚未执行双目标判定。");
+  }
+  if(c.directEntries?.length) {
+    const area=section("独立入口与试验");
+    put(area,"p","soft","按本机指令和其他卡上的函数样式重建。此处直接调用入口，未验证正常出牌、目标合法性或扣费。仍保留原等级。");
+    const waiting={conditional_only:"需要额外上下文，未运行",no_independent_control:"缺少独立对照",unconfirmed:"核对未通过",unreviewed_inputs:"输入待核对"};
+    for(const t of c.directEntries) {
+      const d=put(area,"details");
+      d.open=t.state==="observed";
+      put(d,"summary","",lookup(labels,t.name)+" · "+(t.count?t.count+" 组局面":lookup(waiting,t.state)));
+      put(d,"p","","入口位置 "+t.pc+"，"+t.steps+" 条指令。"+(t.explicit?"另给定 "+t.explicit+" 个外部参数。":""));
+      if(t.outcomes.damage) put(d,"p","","单目标和双目标共 "+t.outcomes.damage+" 个局面，含改变默认数值的反例。分支覆盖 "+t.tested_edges+" / "+t.edges+"。");
+      if(t.outcomes.exchanged) put(d,"p","","完全交换 "+t.outcomes.exchanged+" 次，同一对象未移动 "+(t.outcomes.same_object_no_change||0)+
+        " 次，同一阵线未移动 "+(t.outcomes.same_row_unchanged||0)+" 次。");
+      if(t.outcomes.rows_exchanged_position_differs) put(d,"p","soft",t.outcomes.rows_exchanged_position_differs+" 次阵线互换后格位有差异，未纳入通过结论。");
+      calls(d,"入口内的函数候选",t.methods,t.methods.length);
+    }
+  }
+  if(c.nativeCalls?.length) {
+    const calls=c.nativeCalls, count=fn=>calls.filter(fn).reduce((n,t)=>n+t.sites.length,0);
+    const block=section("引擎函数候选 · "+count(t=>t.name)+" / "+count(()=>true)+" 处");
+    put(block,"p","soft",count(t=>t.consensus)+" 处调用有一致的输出位置记录。输出相同仍可能调用不同函数，未据此启用整卡。");
+    const routes={typed:"参数类型",rank:"导入顺序",loop:"循环结构",conditional:"需上下文"};
+    const detail=put(block,"details");
+    put(detail,"summary","","查看调用位置与输出参数");
+    table(detail,["函数段 / 位置","引擎函数","依据","输出"],calls.map(t=>[
+      t.sites.map(s=>s.routine+" / "+s.pc).join("、"), t.name||"待识别",lookup(routes,t.route)||"不足",
+      !t.consensus?"待核对":(t.assignment?"直接赋值":t.outputs.length?t.outputs.map(n=>"参数 "+(n+1)).join("、"):"无显式输出")]));
+  }
+  if(c.sharedCalls?.length) {
+    const sites = c.sharedCalls;
+    const count = p=>sites.filter(p).reduce((n,t)=>n+t.sites.length,0);
+    const main = section("共用函数候选 · "+fmt(count(t=>t.name))+" / "+fmt(count(()=>true))+" 处");
+    put(main,"p","soft","已排除本卡再做对照。名称和输出位置仍须验证，候选不会自动进入模拟。");
+    const word={declaration:"声明匹配",conditional:"需上下文",ambiguous_pattern:"有多种解释",
+      ambiguous_declaration:"多个声明",insufficient_evidence:"缺少依据",adapter_required:"输出待核对",
+      repeated_alias:"同名冲突",signature_ambiguous:"参数有歧义",inconsistent_alias_order:"顺序冲突"};
+    table(main,["指令位置","函数候选","识别依据"],sites.map(t=>[
+      t.sites.map(s=>s.routine+" / "+s.pc).join("、"),t.name||("未定 · "+t.candidates+" 个声明"),word[t.status]||"待核对"]));
+    const details=put(main,"details");
+    put(details,"summary","","查看参数顺序与返回位置");
+    const types={num:"数值",bool:"布尔值",object:"对象",name:"名称",list:"列表",string_like:"文本",other:"未知"};
+    for(const t of sites.filter(t=>t.name)) {
+      put(details,"p","caption",t.name+" · 声明 "+t.method);
+      put(details,"p","soft",t.signature.map((v,i)=>{
+        const raw=v.replace(/^out:/,"");
+        return (i+1)+" "+(raw!==v?"输出":"")+(types[raw]||raw);
+      }).join("，")||"无形参");
+    }
+    if(!c.inferred.length) put(details,"p","soft","没有可绑定的共用函数。");
+  }
+  const markers=c.randomNames;
+  if(markers && (markers.priority || markers.confirmed.length || markers.suggested.length || markers.tags || markers.custom)){
+    const panel=section("属性与随机选择依据");
+    if(markers.priority) put(panel,"p","soft","从本地名称顺序推断这张卡可能优先入选。扩大词表后结论可能变化，未自动启用。");
+    if(markers.confirmed.length || markers.suggested.length){
+      const active=markers.confirmed.length>0;
+      put(panel,"p","soft",active?"已对齐当前指令、调用对象和参数。随机优先属性仍待确认。":"仅按形状匹配到候选调用，未据此执行。");
+      table(panel,["位置","指令","优先标记"],[...markers.confirmed,...markers.suggested].map(q=>[
+        q.graph?"主图":q.local||("局部函数 "+q.routine),q.pc,q.skip?"跳过":"检查"
+      ]));
+    }
+    if(markers.tags || markers.custom) put(panel,"p","soft","发现 "+markers.tags+" 个标签位，"+markers.custom+
+      " 个自定义名称。"+(markers.methods.length?"依赖旧表推断的名称有 "+markers.methods.join("、")+"。":"未启用推断名称。"));
+  }
+  for (const [key,label] of [["movement","移位和前线变化"],["targeted","指定目标出牌"],["progress","老练与属性变化"],["forecast","预报选牌与触发"],["entry","入场与其他卡出牌"],["conditional","条件出牌与分支复算"],["weather","天气选择与跨回合结算"],["battlefield","战场生成与能力授予"],["catalog_delivery","全池选牌与实际入手"],["catalog_battle","全池筛选与战场生成"],["combat","合法交战与触发"],["handCatalog","全池选牌后结算"],["handTarget","手牌选择后结算"],["poolSpawn","全池抽选复算"],["summon","出牌生成与落位"],["exit","离场、压制和重置"],
+                             ["selfDraw","自身入手和牌顶变化"],["deckDraw","指定牌库实体入手"],
+                             ["turn","回合交接对照"],["draw","抽牌、生成与弃牌对照"],["paidObserver","实际出牌触发"],
+                             ["damage","伤害回调双向对照"],["reveal","揭示、情报与洗牌"],["counter","反制、亡语和部署触发"]]) {
+    const g=c[key];
+    if(!g||!g.total) continue;
+    const s=section(label+" · "+fmt(g.paths.length)+" 组通过");
+    put(s,"p","soft",(key==="forecast"?"交换双方，分别核对不应答、取消触发登记和停用标签的情况。":
+      "交换双方，比较正常触发与跳过该入口的结果。触发条件仍依赖推断。")+
+      (key==="damage"?"只核对本次伤害，攻击是否合法待核对。":"")+
+      "另核对 "+fmt(g.negative)+" 个反例"+(g.isolated?"，隔离 "+fmt(g.isolated)+" 个局面。":"。"));
+    if(key==="forecast") put(s,"p","soft","顺序、触发登记和标签仍依赖推断。这里只核对临时创建及响应，尚未确认自动打出。");
+    if(key==="entry") put(s,"p","soft","总部标记和折扣为测试预设。后续事件尚未确认。");
+    if(key==="conditional") put(s,"p","soft","按本机条件重算指令跳转、参数和最终状态。两次都照常支付和落位，对照局面只关闭出牌效果。");
+    if(key==="weather") put(s,"p","soft","初阶天气牌已在手，按测试输入显式打出。选项分组和应答次数仍有假设，不能据此判定会自动打出。");
+    if(key==="battlefield") put(s,"p","soft","按返回的实例编号对照后续效果。生成单位的其他行为仍需单独核对。");
+    if(key==="catalog_delivery") put(s,"p","soft","核对实际支付和手牌接收。预备牌及标签会影响候选，未核对入手后再打出。");
+    if(key==="catalog_battle") put(s,"p","soft","分别使用官网和本机的预备牌标记。只显示两次抽选和落位一致的局面，未核对后续全部触发。");
+    if(key==="poolSpawn"){
+      put(s,"p","soft","按官网快照筛选，再换用客户端预备牌标记。"+g.compared+" 个出牌局面中，"+
+        g.different+" 个抽选结果改变。下方只列官网分组下通过落位核对的局面。");
+      put(s,"p","soft","还未确认真实对局采用哪份标记。子卡后续行动和输出编号仍需核对。");
+    }
+    for (const [i,t] of g.paths.entries()) {
+      const d=put(s,"details");
+      d.open=i===0;
+      if(key==="damage"){
+        put(d,"summary","",lookup(labels,t.event)+" · "+(t.numeric?"伤害数值改变":t.fields?"仅内部字段改变":"触发后续动作"));
+        table(d,["输入","跳过时结算","正常结算"],[[t.input,t.baseline,t.settled]]);
+        put(d,"p","soft","实例 "+t.dealer+" → "+t.target+"　"+(t.mode==="effect"?"效果伤害":"交战伤害"));
+        if(t.methods.length) put(d,"p","",t.methods.join(" → "));
+      } else if(key==="movement") {
+        put(d,"summary","",lookup(labels,t.event)+" · 实例 "+t.actor);
+        const loc={1:"牌库",2:"牌库",3:"手牌",4:"手牌",5:"支援",6:"支援",7:"前线",8:"弃牌"};
+        put(d,"p","","指挥点 "+t.credits.join(" → ")+"，"+t.zones.map((v,j)=>lookup(loc,v)+" "+(t.slots[j]+1)).join(" → "));
+        put(d,"p","soft",t.fields?"仅确认内部字段变化。":t.changes.join("　·　")||"已核对移动前后的额外变化。");
+      } else if(key==="targeted") {
+        put(d,"summary","","指定"+(namesById.get(t.receiver)||t.receiver)+" · "+t.cost+" 费");
+        put(d,"p","","指挥点 "+t.credits_before+" → "+t.credits_after+"。"+t.changes.join("　·　"));
+        if(t.history_steps) put(d,"p","soft","此前已构造 "+t.history_steps+" 步行动。未确认此牌的完整入手过程。");
+        put(d,"p","soft","入口 "+t.entry+"，调用 "+t.method+"。");
+      } else if(key==="progress") {
+        put(d,"summary","",lookup(labels,t.event)+" · 实例 "+t.target);
+        put(d,"p","",t.changes.join("　·　")||"观察到与关闭回调时不同的结算。");
+        if(t.reversed) put(d,"p","soft","先获得闪击，再撤回攻击加成，检查能力是否随之消失。");
+        if(t.random) put(d,"p","soft","已独立重算随机选择。");
+        put(d,"p","soft","前置调用 "+t.action+"，响应入口 "+t.entry+"。");
+      } else if(key==="forecast") {
+        const selectedWeather=namesById.get(t.choice)||t.choice;
+        put(d,"summary","",lookup(labels,t.event)+" · "+selectedWeather);
+        put(d,"p","",(namesById.get(t.actor)||t.actor)+" 支付 "+t.cost+" 点。地址 "+t.pc+" 发出选择。");
+        put(d,"p","","候选按推断顺序排列为 "+t.offered.map(n=>namesById.get(n)||n).join("、")+"。");
+        put(d,"p","","在手牌区创建实例 "+t.instance+"，不应答时未创建。");
+        if(t.observer) put(d,"p","",t.observer==="draw_one"?"同方响应后抽 1 张。":"同方响应后，其余友军各获得 +1/+1。");
+        put(d,"p","soft","核对手牌上限时计入 "+t.slots[0]+" 张，撤下自动出牌标签后计入 "+t.slots[1]+" 张。");
+        if(t.conflict) put(d,"p","soft","新抽的牌和天气牌共用位置编号，不能确定手牌顺序。");
+      } else if(key==="entry") {
+        put(d,"summary","",lookup(labels,t.event)+" · 由实例 "+t.actor+" 支付 "+t.cost+" 点");
+        if(t.templates.length) put(d,"p","","升阶为 "+t.templates.map(n=>namesById.get(n)||n).join("、")+"。");
+        if(t.suppressed) put(d,"p","","共压制 "+t.suppressed+" 个实例。");
+        if(t.drawn) put(d,"p","","本次抽到 "+t.drawn+" 张。");
+        if(t.joint) put(d,"p","soft","入场和出牌共用入口，联合计算一次。");
+        if(t.discount) put(d,"p","soft","原价 "+t.price+"，测试设置折扣 "+t.discount+"。");
+        if(t.giver) put(d,"p","soft","总部已有标记。触发后攻击 +"+t.attack+"，防御 +"+t.defense+"。");
+      } else if(key==="conditional") {
+        const tests={hq:"我方总部防御",hq_gap:"总部防御差",left:"最左手牌",right:"最右手牌",order:"本回合已打指令",
+          spent:"已付行动费",capacity:"双方指挥点槽",blitz:"敌方闪击",mobilize:"友军动员",literal:"指定友军",fighter:"战斗机",navy:"牌库顶为海军"};
+        const cases={below:"低于阈值",equal:"恰好达标",above:"高于阈值",one:"1 个单位",two:"2 个单位",marked:"标记生效",
+          choose_0:"第一项",choose_1:"第二项",lose:"失去指挥点槽",gain:"获得指挥点槽",prior_order:"先出指令",paid_move:"先移动",tag:"有海军标签"};
+        put(d,"summary","",lookup(tests,t.kind)+" · "+lookup(cases,t.pack));
+        put(d,"p","","支付 "+t.cost+" 点，独立复算 "+t.steps+" 步。"+(t.kind.startsWith("hq")?"双方总部防御为 "+t.hq.join(" 和 ")+"。":""));
+        put(d,"p","",t.changes.join("　·　"));
+        if(t.tagged||t.marked) put(d,"p","soft",t.marked?"手动写入手牌位置标记后才触发。":"仅验证已带海军标签的牌库顶。");
+        if(t.staged) put(d,"p","soft","前置移动实际支付 "+t.spent+" 点。移动后才把待测牌放入手牌。");
+        calls(d,"核对的调用顺序",t.methods,t.methods.length);
+      } else if(key==="weather") {
+        put(d,"summary","",t.picked.map(n=>namesById.get(n)||n).join(" → "));
+        put(d,"p","","显式打出初阶牌，支付 "+t.paid+" 点。依次给出两次选择，观察后续回合实际收到的牌。");
+        for(const v of t.received) put(d,"p","","第 "+v.turn+" 回合生成实例 "+v.created+"，"+(namesById.get(v.name)||v.name)+
+          (v.held?" 加入手牌，占第 "+(v.slot+1)+" 格。":" 未加入手牌。"));
+      } else if(key==="battlefield") {
+        put(d,"summary","",lookup(labels,t.event)+" · 生成 "+t.spawned.length+" 个实例");
+        if(t.cost) put(d,"p","","实际支付 "+t.cost+" 点。");
+        if(t.removed) put(d,"p","","先移除实例 "+t.removed+"。");
+        for(const v of t.spawned) put(d,"p","","第 "+v.turn+" 回合，"+(v.own?"己":"对")+"方第 "+(v.slot+1)+" 格生成 "+
+          (namesById.get(v.name)||v.name)+"，实例 "+v.id+"，调用位置 "+v.pc+"。");
+        if(t.granted.length) put(d,"p","soft","随后调用 "+t.granted.join(" → ")+"。");
+      } else if(key==="catalog_delivery") {
+        put(d,"summary","",t.cards.map(n=>namesById.get(n)||n).join(" → "));
+        put(d,"p","","实际支付 "+t.paid+" 点，手牌区收到 "+t.cards.length+" 张。");
+        if(t.reserve) put(d,"p","soft","改用客户端的预备牌标记后，入手结果改变。");
+        if(t.tagged) put(d,"p","soft","更换测试标签后，入手结果改变。");
+      } else if(key==="catalog_battle") {
+        put(d,"summary","",lookup(labels,t.event)+" · 生成 "+t.units.length+" 个实例");
+        if(t.cost) put(d,"p","","实际支付 "+t.cost+" 点。");
+        if(t.combo.length) put(d,"p","","按费用表依次抽取 "+t.combo.join("、")+" 费单位。");
+        for(const v of t.units) put(d,"p","",(namesById.get(v.name)||v.name)+"，实例 "+v.id+
+          "，落在"+(v.zone===7?"前线":"支援阵线")+"第 "+(v.slot+1)+" 格。");
+        if(t.changed) put(d,"p","soft","更换预备牌标记后，候选列表改变，本次选中结果相同。");
+      } else if(key==="combat") {
+        put(d,"summary","",lookup(labels,t.event)+" · 实例 "+t.actor+" → "+t.defender);
+        put(d,"p","","指挥点 "+t.credits.join(" → ")+"，实际支出 "+t.paid+"。");
+        if(t.interrupted) put(d,"p","","攻击被中断，未进入伤害交换。");
+        for(const hit of t.strikes) put(d,"p","","造成伤害 "+hit.damageDefender+"，受到伤害 "+hit.damageAttacker+"。");
+        if(t.changes.length) put(d,"p","soft","与跳过事件相比，"+t.changes.join("　·　"));
+        if(t.tag) put(d,"p","soft","使用构造的子类型条件 "+t.tag+"，未确认客户端原始标签。");
+      } else if(key==="handCatalog") {
+        put(d,"summary","","种子 "+t.seed+" · "+t.paid+" 费 · "+fmt(t.steps)+" 步");
+        const zone={1:"牌库",2:"牌库",3:"手牌",4:"手牌",5:"支援",6:"支援",7:"前线",8:"弃牌"};
+        table(d,["名单依据","候选数量","选中结果"],[
+          ["官网快照",t.eligible.join("、"),t.picked.map(v=>namesById.get(v.key)||v.key).join("、")],
+          ["客户端",t.alternate_counts.join("、"),t.alternative.map(v=>namesById.get(v)||v).join("、")]]);
+        for(const v of t.picked) {
+          put(d,"p","","官网分组的实例 "+v.created_id+" 进入"+lookup(zone,v.final_location)+"。费用 "+
+            v.base_cost+" → "+v.final_cost+"，行动费 "+v.base_operation+" → "+v.final_operation+"。");
+        }
+        if(t.discarded!=null) put(d,"p","","弃置实例 "+t.discarded);
+        put(d,"p","soft","两组只核对选中后的结算，实际采用的名单仍待确认。");
+      } else if(key==="handTarget") {
+        put(d,"summary","",t.picks.map(p=>namesById.get(p.key)||p.key).join(" → ")+" · "+t.paid+" 费");
+        table(d,["候选实例","选中","事件收到"],t.picks.map(p=>[p.choices.join("、"),p.selected,p.event_target]));
+        if(t.discarded.length) put(d,"p","","实际弃置实例 "+t.discarded.join("、"));
+        if(t.drawn.length) put(d,"p","","抽入手牌 "+t.drawn.join("、"));
+        for(const a of t.prices) put(d,"p","","实例 "+a.id+" 费用 "+a.old+" → "+a.new);
+        for(const a of t.generated) put(d,"p","","生成 "+(namesById.get(a.key)||a.key)+"，实例 "+a.id);
+        put(d,"p","soft","同名卡按实例区分，复制产生新的编号。");
+      } else if(key==="summon" || key==="poolSpawn") {
+        const places={3:"我方手牌",4:"对方手牌",5:"我方支援",6:"对方支援",7:"前线"};
+        put(d,"summary","",lookup(labels,t.event)+" · "+(key==="poolSpawn"?"种子 "+t.seed:"生成 "+t.units.length+" 张"));
+        put(d,"p","soft","消耗 "+t.paid+" 指挥点"+(t.removed.length?"，弃置实例 "+t.removed.join("、"):"")+"。");
+        table(d,["生成对象","实例","落点"],t.units.map(q=>[(namesById.get(q.key)||q.key)+(q.blitz?" · 突袭":""),q.id,lookup(places,q.zone)+" "+(q.slot+1)]));
+        if(key==="poolSpawn"){
+          put(d,"p","soft",(t.query_steps?"目标检查 "+fmt(t.query_steps)+" 步，":"")+"结算 "+fmt(t.steps)+" 步。");
+          for(const [idx,z] of t.draws.entries()){
+            put(d,"p","","第 "+(idx+1)+" 次从 "+fmt(z.count)+" 个候选中抽中第 "+(z.index+1)+" 个。"+
+              (z.skip?"跳过优先标记。":"未确认优先标记，在无优先项下核对。"));
+          }
+          put(d,"p","soft",t.differs?"换用客户端标记后，各次候选数为 "+t.alternate_counts.join("、")+
+             (t.choice_changed?"，抽中 "+t.alternative.map(k=>namesById.get(k)||k).join("、")+"。":"，抽中结果相同。"):"更换标记后，候选顺序和结果一致。");
+        }
+      } else if(key==="deckDraw"){
+        const packs={normal:"正常抽取",reversed:"同名牌交换位置",insertion:"改变创建顺序",full:"接近满手",chain:"连续抽取"};
+        put(d,"summary","",lookup(labels,t.event)+" · "+lookup(packs,t.pack));
+        table(d,["实例","原牌库位置","实际去向"],t.positions.map(p=>[p.id,p.start+1,t.obtained.includes(p.id)?"手牌第 "+(p.end+1)+" 位":"弃牌区"]));
+        if(t.paid) put(d,"p","soft","消耗 "+t.paid+" 指挥点。");
+        put(d,"p","soft","已核对抽取前后是同一实例。标签筛选可能依赖旧表。");
+      } else if (key==="turn" || key==="draw" || key==="paidObserver" || key==="selfDraw" || key==="exit"){
+        const mode=key==="turn"?"第 "+t.turn+" 回合":key==="paidObserver"?(t.paid?"消耗 "+t.paid+" 指挥点":"零费出牌"):
+          t.parent?"实际打出来源卡":key==="exit"?"触发与跳过对照":"直接构造事件";
+        put(d,"summary","",lookup(labels,t.event)+" · "+mode);
+        if(key==="selfDraw") {
+          const kinds={cost:"费用变化与能否打出",guard:"核对护卫状态与能否打出",copy:"复制后的内部字段",tag:"核对牌顶标签，含旧版标签推断"};
+          const variants={opening:"起手",played:"打出来源卡",twice:"连续两次变化",unprimed:"没有前置事件",single:"单次",above:"超过阈值",full:"满手",marked:"带标记",threshold:"刚好达到阈值"};
+          put(d,"p","soft",lookup(variants,t.case)+" · "+lookup(kinds,t.kind)+"。本卡是否实际打出未验证。");
+        }
+        if(t.parent) put(d,"p","soft",(namesById.get(t.parent)||t.parent)+" 消耗 "+t.paid+" 指挥点");
+        if(t.witness){
+          const actor=t.witness.startsWith("fixture_")?"合成测试卡":namesById.get(t.witness)||t.witness;
+          put(d,"p","soft","打出 "+actor+"，指挥点 "+t.before+" → "+t.after);
+          const gates={edges:"按出牌前手牌顺序补读",exile:"流亡字段与原内核对照",overlap:"另一个重复入口已单独关闭",tag_sites:"标签输出槽位依赖推断"};
+          for(const input of t.activation) put(d,"p","soft",lookup(gates,input));
+          if(t.tag) put(d,"p","soft","该局面使用合成标签 "+t.tag);
+        }
+        put(d,"p","",t.fields?"仅确认内部字段变化。":t.changes.join("　·　")||"已核对事件后的状态差异。");
+        put(d,"p","soft","入口位置 "+t.entry);
+        if(t.methods.length) calls(d,"额外结算调用顺序",t.methods,t.methods.length);
+      } else if (key==="counter"){
+        const origin=t.synthetic?"模拟已激活反制":t.counter?"支付并拦截":t.extra?"额外结算 "+t.extra+" 次":"同构建的卡牌触发";
+        put(d,"summary","",lookup(labels,t.event)+" · "+origin);
+        if(t.counter) put(d,"p","soft",(namesById.get(t.counter)||t.counter)+" 激活时指挥点 "+t.activation.join(" → ")+
+          "，拦截 "+(namesById.get(t.parent)||t.parent)+"。");
+        else if(t.parent) put(d,"p","soft",(namesById.get(t.parent)||t.parent)+" 的效果共结算 "+t.resolutions+" 次。");
+        if(t.synthetic) put(d,"p","soft","在内存中发出已触发的反制事件，只核对收到事件后的结算。");
+        put(d,"p","",t.changes.join("　·　"));
+        if(t.methods.length) calls(d,"监听后调用顺序",t.methods,t.methods.length);
+      } else {
+        put(d,"summary","",lookup(labels,t.event)+" · "+(t.parent?"由 "+(namesById.get(t.parent)||t.parent)+" 出牌触发":"构造局面触发"));
+        put(d,"p","",t.fields?"仅确认内部标记写入。":t.changes.join("　·　"));
+        put(d,"p","soft","入口位置 "+t.entry+(t.parent?"，消耗 "+t.paid+" 指挥点":""));
+        calls(d,"触发后的调用顺序",t.methods,t.methods.length);
+      }
+    }
+  }
+  if (c.conversions) {
+    const g=c.conversions,s=section("变换目标与新实例 · "+fmt(g.paths.length)+" 组通过");
+    put(s,"p","soft","交换双方后重新执行，核对原编号、返回的新编号和落点。这里只验收到本次结算。"+
+      (g.negative ? "另有 "+g.negative+" 个反例通过检查。" : ""));
+    for (const [i,t] of g.paths.entries()) {
+      const d=put(s,"details");
+      d.open=i===0;
+      const where=lookup({ally:"友方支援",enemy:"敌方支援",ally_front:"友方前线",enemy_front:"敌方前线",
+        ally_air_hurt:"受损友方空军",enemy_air_hurt:"受损敌方空军",owner:"我方",opposing:"对方"},t.scene);
+      put(d,"summary","",lookup(labels,t.event)+" · "+where+" · "+(namesById.get(t.template)||t.template));
+      table(d,["原编号","新编号","结算位置","格位"],t.positions.map((p,j)=>[t.before[j],t.after[j],
+        (p.owner===1?"我方":"对方")+lookup({1:"牌库",2:"牌库",3:"手牌",4:"手牌",5:"支援",6:"支援",7:"前线"},p.zone),p.slot]));
+      if(t.altered) put(d,"p","soft","标签调用的返回值仍有缺口，代入两个不同数值后结算一致。");
+    }
+  }
+  if (c.paid) {
+    const g=c.paid,s=section("条件出牌与对照 · "+fmt(g.paths.length)+" / "+fmt(g.total));
+    put(s,"p","soft","两次都照常选目标、扣费和落位。其中一次跳过出牌效果，下列变化均与这次对照比较。"+
+      (g.negative ? "另有 "+fmt(g.rejected)+" / "+fmt(g.negative)+" 个非法目标通过初始状态与拒绝检查。" : ""));
+    g.paths.forEach((t,i)=>{
+      const d=put(s,"details");
+      d.open=i===0;
+      const side=t.owner===1?"友方":t.owner===2?"敌方":"";
+      const target=t.target==null ? "" : " · "+side+(lookup(kind,t.kind)||"目标")+" #"+t.target;
+      put(d,"summary","","局面 "+(i+1)+target+" · 消耗 "+t.paid+" 指挥点");
+      put(d,"p","",t.changes.join("　·　")||"状态有变化的实例　"+t.ids.join("、"));
+      if(t.extra) put(d,"p","soft","额外核对了返回值对最终结算的影响。");
+      calls(d,"效果调用顺序",t.methods,t.total);
+    });
+    if (g.gaps.length) put(s,"p","mono","其他待核对项　"+g.gaps.join(" · "));
+  }
+  if (c.upgrades) {
+    const g=c.upgrades, s=section("老练触发与双方换位 · "+fmt(g.paths.length)+" 组通过");
+    put(s,"p","soft","同一行动分别提供和移除升级模板，再交换双方复测。数值为目标的攻击与防御。"+
+      (g.negative ? "另有 "+g.negative+" 个无法升级的目标通过对照。" : ""));
+    const stats=pair=>pair.map(v=>v==null?"—":String(v)).join("/");
+    for (const [i,t] of g.paths.entries()) {
+      const d=put(s,"details");
+      d.open=i===0;
+      const zoneLabel=lookup({hq:"支援阵线",front:"前线",tank:"坦克",air:"空军",normal:"普通单位",
+        "subtype.storm":"风暴","subtype.rain":"降雨",wounded:"受损",hand:"手牌",enemy_front:"敌方前线"},t.scene);
+      put(d,"summary","",lookup(labels,t.event)+" · "+zoneLabel+" · "+(namesById.get(t.name)||t.name)+" · 位置 "+t.at);
+      table(d,["原始","移除模板后结算","正常升级后结算"],[[stats(t.start),stats(t.skip),stats(t.after)]]);
+      put(d,"p","mono","使用形态　"+(namesById.get(t.variant)||t.variant)+"　"+t.variant);
+      calls(d,"本次行动顺序",t.actions);
+    }
+    if (g.gaps.length) put(s,"p","mono","其他待核对项　"+g.gaps.join(" · "));
+  }
+  for (const t of c.newReceiver||[]) {
+    const box=section("判断对象更新 · "+lookup(labels,t.event));
+    put(box,"p","","位置 "+t.pc+" 的 "+t.method+" 改为读取当前事件传入的第 "+(t.parameter+1)+" 个参数。");
+    if(t.paired) put(box,"p","soft","两次判断的接收对象不同，已按本机指令追到各自的输出位置和共同条件。");
+  }
+  for (const t of c.guards||[]) {
+    const box=section("入场条件重建 · "+lookup(labels,t.event));
+    put(box,"p","", (t.previous.length?"旧条件接受 "+t.previous.join("、")+"。":"检测到新增筛选。")+
+      "本机要求方式编号为 "+t.values.join(" 或 ")+"。"+(t.gate!=null?"原有条件也必须成立。":""));
+    put(box,"p","soft","从入口 "+t.entry+" 读取参数，在 "+t.comparisons.join(" 和 ")+" 比较，在 "+t.combine+
+      " 合并"+(t.gate!=null?"，再与 "+t.gate+" 处的原有条件合并":"")+"，最后在 "+t.branch+" 处分支。");
+    put(box,"p","soft",fmt(t.comparisons_checked)+" 种输入组合的条件复算一致。编号的含义及布尔运算仍依赖推断。");
+  }
+  for (const t of c.operands||[]) {
+    const box=section("事件参数与边界对照 · "+lookup(labels,t.event));
+    put(box,"p","soft","直接调用这个入口，核对输入、分支和执行结果。正常出牌能否到达这里仍待确认。");
+    const rows=t.variants.map((v,i)=>[
+      v.operators.map(n=>lookup({Greater_IntInt:"大于",GreaterEqual_IntInt:"大于等于",EqualEqual_IntInt:"等于",
+        IsValid:"对象有效"},n)).join("、")||"当前条件",v.cases,v.tested+" / "+v.total,...(t.example.length?[t.example[i].join("，")]:[])]);
+    table(box,["条件","局面","分支",...(t.example.length?["双方总部"]:[])],rows);
+    if(t.changes) put(box,"p","","同回合比较时，有 "+fmt(t.changes)+" 组的实际结算不同。两种解释均保留。"+
+      (t.example.length?"表中总部数值取自一组局部试验，初始均为 20。":""));
+    const sum=f=>t.variants.reduce((s,v)=>s+v[f],0);
+    if(sum("changed")) put(box,"p","soft","改换读取阵营的对象后，有 "+fmt(sum("changed"))+" 组效果不同。");
+    if(sum("external")) put(box,"p","soft","此次验证需要测试局面指定外部对象。");
+    if(sum("missing")) put(box,"p","soft","仍有 "+fmt(sum("missing"))+" 次伤害调用没有填入返回值。这些路径没有读取它。");
+  }
+  if (c.refresh) {
+    const box = section("调用参数更新");
+    put(box,"p","soft","旧值用于比较。生成候选时，使用客户端指令中与本版函数声明匹配的参数。");
+    table(box,["调用","地址","第几项","旧参考","本机"],c.refresh.map(t=>[t.method,t.pc,t.slot+1,t.previous,t.current]));
+  }
+  if (c.attributes) {
+    const info = c.attributes;
+    const labels = info.keys.map(k=>lookup(keywords,k));
+    if (info.armor) labels.push("重甲 " + info.armor);
+    if (info.triggers) labels.push("触发声明 " + info.triggers + " 项");
+    if (labels.length) put(intro,"p","soft",labels.join("　·　"));
+    if (info.diff.length) put(intro,"p","soft","与旧参考存在差异的字段 " + info.diff.join(" · "));
+  }
+  if (c.deployment) {
+    const d = section("基础部署核对");
+    if (data.deploymentVerified && c.deployment.ok) put(d,"p","soft","蓝级仅限已知最终费用和普通支援落位。");
+    put(d,"p","","正常 " + fmt(c.deployment.legal) + " 次，拒绝 " + fmt(c.deployment.illegal) +
+        " 次，共 " + fmt(c.deployment.scenarios) + " 个测试局面。范围截止到首次落位，后续效果没有计入。");
+  }
+  if (c.unit) {
+    const box = section("基础行动与关键词对照");
+    const ranges = {placement_only:"仅落位",constructed_action:"构造局面",helper_only:"仅底层函数",turn_start_only:"仅回合开始"};
+    put(box,"p","soft",(c.unit.repeated ? "两方镜像局面按同一种子重跑一致。" : "部分局面重跑存在差异。")+
+      "关键词逐项开关对照。这里只核对表中场景，整卡评级独立计算。");
+    table(box,["项目","范围","局面数","结果"],c.unit.skills.map(t=>[lookup(keywords,t.name),
+      lookup(ranges,t.scope),fmt(t.n),t.ok ? "吻合" : t.issue||"未确认"]));
+    if (c.unit.unsupported.length) put(box,"p","soft","待核对　"+c.unit.unsupported.map(k=>lookup(keywords,k)).join(" · "));
+  }
+  if (c.innate) {
+    const info = c.innate;
+    const box = section("无指令单位 · 额外核对");
+    put(box,"p","soft",info.basic ? "基础动作与已核对的被动条件吻合，未确认升级过程或所有继承效果。" :
+      info.model ? "限定模型的动作一致。仍有未核实字段，暂不计为基础行动通过。" :
+      "仍有触发、目标或属性未能核实，已隔离。");
+    if (info.checks.length) table(box,["项目","局面","未通过项"],info.checks.map(x=>[lookup(keywords,x[0]),x[1],x[2]]));
+    if (info.blockers.length) put(box,"p","mono",info.blockers.join(" · "));
+  }
+  paths("额外目标与阵线局面",c.scenes);
+  paths("同一事件的不同局面与对照",c.contexts);
+  paths("触发事件",c.triggers);
+  paths("不同前置局面下的触发",c.histories);
+  paths("动作与结算回调",c.actions);
+  if (c.reaction) reactionSection(c.reaction);
+  if (c.response) reactionSection(c.response,true);
+  if (c.offers?.length) offersSection(c.offers);
+  if (c.interventions?.length) {
+    const box=section("手牌创建的触发对照");
+    put(box,"p","soft","更换所有本次能区分的触发登记组合，逐步对照新卡从创建到进入手牌的状态。原始缺口保留，之后的出牌效果尚未确认。");
+    table(box,["种子","来源","生成","组合数","本次结算"],c.interventions.map(t=>[t.seed,
+      lookup({draw:"随机抽取",offers:"选牌",followup:"额外生成"},t.mode),
+      namesById.get(t.selected)||t.selected,t.controls,t.accepted ? "均一致" : "待核对"]));
+  }
+  if (c.child) {
+    const box = section("作为生成目标时的核对");
+    put(box,"p","soft",lookup({ordinary:"已核对基础单位",passive:"附带能力的单位",
+      restricted:"仍有字段待确认，使用范围受限",blocked:"缺少创建依据"},c.child.scope)+
+      "。仅核对创建时的状态，后续行动另计。");
+    if (c.child.available.length) put(box,"p","mono","通过对照的调用　"+c.child.available.join("、"));
+    if (c.child.opaque.length) put(box,"p","soft","未确认　"+c.child.opaque.map(k=>lookup(
+      {custom:"自定义名称",tag:"标签"},k)).join("、"));
+    if (c.child.blocked.length) put(box,"p","mono","待核对　"+c.child.blocked.join("、"));
+  }
+  if (c.childInputs?.length) {
+    const box = section("补充核对的生成目标");
+    put(box,"p","soft",c.childInputs.map(k=>namesById.get(k)||k).join("、"));
+    put(box,"p","soft",c.supportOnly ? "仅核对在己方支援阵线末尾追加单位。读取其他标签或进入后续回调时要重新核对。" :
+      "逐一确认了新对象的生成。后续使用和战斗仍需另外检查。");
+  }
+  if (c.veteran) {
+    const box=section("老练升级的局部对照");
+    const source=c.veteran.variant||c.veteran.source;
+    if (source) put(box,"p","soft",(c.veteran.variant ? "老练形态　" : "基础形态　")+(namesById.get(source)||source));
+    put(box,"p","soft","升级次数包括限定字段的观察。未满足该局面所有检查项的结果单独保留，不提升整卡等级。");
+    const modes={direct:"直接调用",missing:"目标缺失",dead:"目标已移除",lookup:"查询形态",self:"自身事件",
+      move:"进入前线",advanced_move:"升级后移动",broadcast:"友方单位",opponent:"敌方单位",order:"指令触发",deploy:"部署触发"};
+    table(box,["局面","总数","重复一致","发生升级","限定检查通过"],c.veteran.modes.map(t=>[
+      lookup(modes,t.mode),t.total,t.repeated,t.upgrades,t.checked]));
+    const gaps=new Set(c.veteran.modes.flatMap(t=>t.gaps));
+    if (gaps.size) put(box,"p","mono","仍需核对　"+[...gaps].join(" · "));
+  }
+  if (c.catalogPaths?.length) {
+    const box = section("完整卡池抽取与生成");
+    put(box,"p","soft","逐个种子核对选择、创建编号和最终手牌。生成卡的行为仍可能缺少依据。");
+    table(box,["触发","种子","选择","抽中","结算证据"],c.catalogPaths.map(t=>[
+      t.draw ? lookup({OnDestroyed:"被摧毁",OnPlayedFromHand:"出牌"},t.event) : "额外生成",
+      t.seed,t.option===null ? "自动" : "第 "+(t.option+1)+" 项",namesById.get(t.selected)||t.selected,
+      t.accepted ? "可复现" : (t.readback ? "编号吻合，" : "")+(t.missing.length ? "缺少依赖" : "待核对")]));
+    const missing=new Set(c.catalogPaths.flatMap(t=>t.missing));
+    if (missing.size) put(box,"p","soft","待核对　"+[...missing].map(k=>namesById.get(k)||k).join("、"));
+  }
+  if (c.tagFields) {
+    const x=c.tagFields, s=section("分类标签 · 本地 "+x.count+" 项");
+    put(s,"p","soft",lookup({same_count:"记录数与旧表相同，仍需确认具体名称。",unlabelled:"旧表没有收录这些标签。",
+      count_mismatch:"标签数量与旧表不同。",variant_fallback:"内核沿用了基础形态的标签。",layout_unknown:"字段布局尚未确认。"},x.status));
+    if (x.kernel.length) put(s,"p","mono","这次离线内核采用 "+x.kernel.join("、"));
+  }
+  if (c.independentChoices) {
+    const g=c.independentChoices, s=section("选牌入口独立复算 · "+g.paths.length+" / "+g.total);
+    put(s,"p","soft","对照客户端指令与独立内核的每一步、候选顺序、实例编号和随机取值。这里只检查列表，尚未核对出牌后的全部效果。");
+    for(const [i,t] of g.paths.entries()) {
+      const d=put(s,"details");
+      d.open=i===0;
+      const flag=lookup({yes:"已写入是",no:"已写入否",absent:"字段缺失",text:"相同数字按文字写入"},t.flag);
+      put(d,"summary","","第 "+t.owner+" 方 · "+(t.draws.length?"种子 "+t.seed:lookup(nations,t.faction))+
+        (flag?" · "+flag:"")+(t.filled?" · 有手牌和牌库":"") + " · "+fmt(t.count)+" 张候选");
+      put(d,"p","soft",fmt(t.steps)+" 步一致。"+(t.order?"保留顺序。":"允许重新排序。")+(t.mark?"标为已知。":"")+
+        (t.null?"内部返回空值，对外给出空列表。":"")+(t.guard_masks?"有 "+t.guard_masks+" 次未知数值被其他条件排除。":""));
+      if(t.tags.length) put(d,"p","soft","以旧标签名作为假设，"+t.uncertain+" 个被查对象存在缺项或不一致。");
+      if(t.draws.length) table(d,["范围","跳过次数","结果"],t.draws.map(r=>[r.low+" 至 "+r.high,r.extra,r.value]));
+      if(t.ids.length) put(d,"p","",t.ids.map((n,j)=>(namesById.get(n)||n)+(t.instances[j]?" #"+t.instances[j]:"")).join("、")+
+        (t.count>t.ids.length?"……":""));
+    }
+  }
+  if (c.poolRead) {
+    const box = section("完整静态卡池 · 单独核对");
+    put(box,"p","soft","在对应函数内核对输入和返回顺序。这项检查无法单独证明正常出牌或召唤成功。");
+    table(box,["入口","读取","候选顺序"],c.poolRead.tests.map(t=>[t.method,
+      t.ok ? "已核对" : "未确认",t.choice ? fmt(t.count)+" 项吻合" : "未确认"]));
+  }
+  if (c.isolated?.length) {
+    const box = section("单独调用的入口");
+    put(box,"p","soft","直接构造输入，核对局部指令和结算。正常出牌能否到达这里仍需验证，整卡等级不变。");
+    for (const t of c.isolated) {
+      put(box,"p","mono",t.name+"　"+lookup({projection_matched:"局部吻合",dependency_gap:"缺少依赖",
+        mismatch:"结果不符",blocked:"未运行"},t.status));
+      put(box,"p","soft",t.cases+" 个局面中进入 "+t.entered+" 次，费用不足拒绝 "+t.rejected+" 次。"+
+        (t.external ? "另行给定 "+t.external+" 个输入。" : ""));
+      if (t.calls.length) put(box,"p","mono",t.calls.join(" → "));
+      if (t.missing.length) put(box,"p","soft","缺少　"+t.missing.join("、"));
+    }
+  }
+  if (c.queries?.length) {
+    const box = section("出牌条件与伤害预览");
+    put(box,"p","soft","交换双方后重复调用，读取实际返回值。单独通过这些检查不能证明出牌后的效果。");
+    for (const t of c.queries) {
+      put(box,"p","mono",lookup({CanPlayFromHand:"能否从手牌打出",IsValidHandTarget:"手牌目标是否合法",
+        GetPlayFromHandDamage:"伤害预览"},t.name)+"　"+lookup({conditional:"正反条件通过",
+        explicit_constant:"明确的固定数值",blocked:"未确认",partial_paths:"仅部分分支",no_signal:"未观察到差异"},t.status));
+      if (t.samples) put(box,"p","soft",fmt(t.samples)+" 个局面，观察值　"+t.outputs.map(
+        v=>typeof v==="boolean" ? (v?"是":"否") : String(v)).join("、"));
+      if (t.conflict) put(box,"p","soft","保存了实际返回值与独立计算不同的反例。");
+      if (t.reads.length) put(box,"p","mono",t.reads.join(" · "));
+    }
+  }
+  if (c.arraySources?.length) {
+    const s=section("列表从哪里来");
+    put(s,"p","soft","从遍历位置反查写入列表的指令。下面只核对指定片段，未据此启用整张卡。");
+    for (const t of c.arraySources) {
+      const label=t.status==="inferred"?t.name:(t.candidates.join(" 或 ")||"待定位");
+      put(s,"p","mono","段 "+t.owner+" · 写入 "+t.writer_pc+" → 读取长度 "+t.length_pc+" · "+label);
+      if (t.variants.length) {
+        put(s,"p","soft","两种解释在 "+t.differentOrder+" 组局面选中同一批目标，次序不同。另有 "+
+          t.differentSet+" 组只查询时目标集合不同，两种解释都保留。");
+      } else if (t.repeats) {
+        put(s,"p","soft",(t.sole?"参数类型只匹配一处声明。":"还有其他同类型声明。")+
+          fmt(t.repeats)+" 组输入重复一致。"+lookup({reader_only:"仅复验读取。",PinUnit:"同时复验相邻目标被压制。",
+            GetCardFromID:"同时复验按编号取回目标。"},t.method));
+      } else put(s,"p","soft","来源或后续操作仍缺少依据。");
+    }
+  }
+  if (c.loops?.length) {
+    const s=section("数组遍历与编号记录");
+    put(s,"p","soft","检查列表为空、包含重复项时的读取和退出顺序。未确认的筛选条件及事件触发另行核对。");
+    for (const t of c.loops) {
+      const body=lookup({append_card_id:"将卡牌编号追加到列表",append_item:"将当前项追加到列表"},t.body)||"只核对遍历";
+      put(s,"p","mono","段 "+t.owner+" · 位置 "+t.branch_pc+" · "+body+" · "+
+        (t.repeat ? fmt(t.cases)+" 组输入重跑一致" : "尚未复现"));
+      if(t.draws.length) {
+        put(s,"p","soft",(t.trigger?lookup(labels,t.trigger)+"入口与出口已连通，真实触发尚未验证。":"只确认抽牌到列表追加的连续片段。")+
+          "手牌满时进入弃牌堆的卡仍返回编号。");
+        table(s,["手牌","原有编号数","返回编号数","追加后总数"],t.draws.map(x=>[x.full?"已满":"有空位",x.prior,x.count,x.saved]));
+      }
+    }
+  }
+  if (c.conditions?.length) {
+    const box = section("新入口的条件与位置");
+    put(box,"p","soft","直接提供事件输入。出牌是否合法、衍生卡后续效果和默认参数仍需单独核对。");
+    for (const t of c.conditions) {
+      put(box,"p","mono",t.name+"　"+lookup({position_arithmetic:"位置计算",damage_branch:"受伤后的条件",
+        choice_counter:"选择与计数",bounded_counter:"有限循环",valid_object:"对象存在条件"},t.family));
+      put(box,"p","soft",(t.holdouts ? "完整入口另有 "+fmt(t.holdouts)+" 项同类对照。" :
+        "目前只有组成部分的对照。")+(t.edges ? "已走到 "+fmt(t.observed)+" / "+t.edges+" 条分支。" : "")+
+        (t.controls ? "另保留 "+t.controls+" 项原内核对照。" : ""));
+      if (!t.cases.length) { put(box,"p","soft","暂未取得直接试验结果。"); continue; }
+      table(box,["局面","目标防御","判断地址和结果","生成数"],t.cases.map((s,i)=>[
+        String(i+1),s.health.length?s.health.join("、")+" → "+s.after.join("、"):"—",
+        s.steps.map(([pc,v])=>pc+(v?" 真":" 假")).join(" → ")||"—",s.created]));
+      for (const [a,b,d] of t.cases.flatMap(s=>s.positions))
+        put(box,"p","soft","请求格位 "+fmt(a)+" → 移动后 "+fmt(b)+" → 结算后 "+fmt(d));
+      for (const issue of t.caveats) put(box,"p","soft",lookup({
+        unused_ability_return:"附加能力的返回值未被读取。",unused_object_for_numeric_id:"返回的是实例，编号转换尚未核对。",
+        requested_position_differs_from_final:"请求格位已有单位占用，实际落点与请求有差异。"},issue));
+    }
+  }
+  if (c.extensions?.length) {
+    const box = section("补全入口后的复测");
+    put(box,"p","soft","使用同类卡牌核对过的调用方式补足输入，再单独运行。这里只确认列出的动作，保留原先的缺项和整卡等级。");
+    for (const t of c.extensions) {
+      put(box,"p","mono",t.name+"　"+(t.status==="observed" && t.repeated ? "重复一致" : "待确认"));
+      if (t.holdouts) put(box,"p","soft","用 "+t.holdouts+" 个未参与推断的同类入口做过对照。");
+      if (t.scope==="offered_and_received" && t.paths.length) {
+        table(box,["选项","选中并进入手牌的卡","实例编号"],t.paths.map(x=>[
+          x.index==null ? "未知" : String(x.index+1),namesById.get(x.selected)||x.selected,x.instance??"未知"]));
+      } else if (t.scope==="moved_and_drew") {
+        put(box,"p","soft","移动后发生抽牌，返回位置已写入。仍需核对返回列表内容。");
+      } else if (t.scope==="created_and_id_written") {
+        put(box,"p","soft","生成 "+t.objects+" 个对象，逐个核对了写回的实例编号。");
+      }
+      if (t.static.length) put(box,"p","soft","仅使用基础资料，后续效果待核对　"+t.static.map(k=>namesById.get(k)||k).join("、"));
+      if (t.uninitialized) put(box,"p","soft",t.uninitialized+" 个临时参数的默认值仍待核对。");
+    }
+  }
+  if (c.bindings?.length) {
+    const box = section("共用函数的返回位置");
+    put(box,"p","soft","位置从 0 开始。标注改变的调用仍按实际运行结果分级。");
+    table(box,["函数和段号","地址","旧标注","本机声明","处理方式"],c.bindings.map(t=>[
+      t.method+" · "+t.routine,t.pc,t.old.join("、")||"未注明",t.new.join("、"),
+      lookup({declared:"按声明补正",implicit_id:"内核自动取编号",isolated_spawn:"单独验证生成"},t.strategy)+
+      (t.early ? "，可能提前退出" : "")]));
+  }
+  if (c.related) {
+    const box = section("关联卡牌");
+    put(box,"p","soft",(c.related.matched ? "本机与官网声明一致。" : "仅依据本机声明。")+
+      "这些卡变化时需要重测，实际生成或升级须另行核对。");
+    put(box,"p","",c.related.ids.map(k=>namesById.get(k)||k).join("、"));
+  }
+  if (c.declarations) {
+    const part = section("本地声明与入口推断");
+    put(part,"p","soft","核对 "+c.declarations.edges+" 处本地调用，识别 "+c.declarations.operations+
+      " 个循环调用编号。下列入口名称由不同卡的声明推断，单凭这些提示无法执行。");
+    if (c.declarations.entries.length) table(part,["段","推断名称","入口地址","参考卡数"],
+      c.declarations.entries.map(t=>[t.index,t.name,t.entry,t.support]));
+  }
+  if (c.symbols) {
+    const block = section("缺少旧符号的调用");
+    put(block,"p","soft",fmt(c.symbols.total)+" 个本地编号，"+fmt(c.symbols.unique)+" 个名称唯一。其中 "+
+      fmt(c.symbols.exclusive)+" 个还能匹配唯一函数声明。此处只列双重匹配的推断，未直接用于执行。");
+    if (c.symbols.confirmed.length) table(block,["本包编号","推断调用","出现次数"],c.symbols.confirmed);
+  }
+  paths("选择分支",c.choices);
+  if (c.picker) {
+    paths("多候选选择 · " + (c.treeComplete ? "已遍历本局面" : "分支不完整"),c.picker);
+    if (!c.picker.length) put(section("多候选选择"),"p","soft","没有可验证的路径。");
+  }
+  if (c.random) {
+    const r = c.random, box = section("离线随机与抽牌轨迹");
+    put(box,"p","soft",[r.same ? "同种子重跑一致" : "未确认同种子重跑",
+      r.varied ? "已观察到多种结果" : "未确认结果变化","仅限内核和本局面，不推定官服概率"].join(" · "));
+    table(box,["种子","轨迹","取值","抽牌","洗牌"],r.samples.map(a=>[
+      a.seed ?? "—",a.ok ? "已核对" : "未核对",a.ranges ?? "—",a.draws,a.shuffles ?? "—"]));
+    for (const a of r.samples) {
+      if (a.issues.length) put(box,"p","soft","种子 " + a.seed + "　" + a.issues.join(" · "));
+      if (a.ok && a.pools.length) put(box,"p","soft","种子 " + a.seed + "　" + a.pools.map(p=>
+        "候选 " + p.inputCount + " → " + p.effectiveCount + "，选中第 " + (p.index+1) + " 项").join("　·　")
+        + (a.full ? "　与本局面牌区一致" : "　候选范围尚未完全确认"));
+    }
+  }
+  if (c.gaps.length) methods(c,"gaps","已定位的缺口");
+  if (c.trial) trialSection(c.trial);
+  const s = section("判断依据与适用范围");
+  const info = [lookup(statuses,c.status)];
+  if (c.registry) info.push("由客户端注册表补充匹配");
+  if (c.segments != null) info.push(fmt(c.segments)+" 段指令");
+  if (c.classBindings) info.push(fmt(c.classBindings)+" 个本地函数声明已对应");
+  if (c.statements != null) info.push(fmt(c.statements)+" 条语句");
+  if (c.branches) info.push(fmt(c.branches)+" 个条件跳转");
+  put(s,"p","soft",info.filter(Boolean).join("　·　"));
+  if (c.links?.length) {
+    const d = put(s,"details");
+    put(d,"summary","","本地函数调用关系 · "+fmt(c.links.length));
+    table(d,["调用段","指令地址","目标段"],c.links);
+  }
+  if (c.entries.length) {
+    put(s,"p","caption","识别到的事件入口");
+    const tags = put(s,"div","tags");
+    for (const e of c.entries) put(tags,"span","method",e[0] + (e[1] == null ? "" : " · " + e[1]));
+  }
+  if (c.localEvents?.length) {
+    put(s,"p","caption","独立函数中的事件");
+    const tags = put(s,"div","tags");
+    for (const e of c.localEvents) put(tags,"span","method",e[0] + (e[1] == null ? "" : " · " + e[1]));
+  }
+  const assumptions = [...new Set([...(c.control?.bindings||[]),...c.assumptions])];
+  if (assumptions.length) {
+    put(s,"p","caption","仍有推断的部分");
+    for (const text of assumptions) put(s,"p","soft",text);
+  }
+  if (c.control?.unresolved) put(s,"p","soft","其他路径还有 " + c.control.unresolved + " 处调用未确认。");
+  if (c.sha256 || c.program_sha256) put(s,"p","meta",[c.sha256 && "记录指纹 " + c.sha256,
+    c.program_sha256 && "候选指纹 " + c.program_sha256].filter(Boolean).join("　·　"));
+  if (c.deps.length) methods(c,"deps","共用函数");
+}
+function methods(c,mode,title) {
+  const s = section(title + " · " + c[mode].length);
+  put(s,"p","soft","数字是当前范围内涉及的卡牌数。点击函数可筛选相关卡牌。");
+  const list = put(s,"div","tags note");
+  for (const name of c[mode]) {
+    button(list,"method",name + " · " + fmt(ranks[mode].get(name)),() => chooseFunction(mode,name),
+           $("mode").value === mode && $("fn").value === name);
+  }
+}
+function reset() {
+  $("query").value = $("stage").value = level = "";
+  $("scope").value = data.catalog.total ? "official" : "";
+  $("mode").value = "gaps";
+  metrics();
+  filter();
+}
+function positionCompare(p) {
+  if (!p || !p.paths?.[0]?.length || p.paths.length !== 2) return;
+  const opener = $("pathsOpen"), dialog = $("pathsDialog"), count = p.paths[0].length;
+  const labels = ["乙方总部","指挥点","支援线","手牌","牌库","前线","甲方总部","指挥点","支援线","手牌","牌库"];
+  const track = $("pathTrack"), numbers = [];
+  let at = p.fork;
+  const facts = $("pathFacts"), s = p.summary;
+  put(facts,"p","","种子 " + p.seed + " · Steam " + data.build + " · 双方交换位置后也已重算。");
+  put(facts,"p","",fmt(s.subjects)+" 张单位参与 "+fmt(s.cases)+" 个构造局面。两次离线核对共 "+fmt(s.steps)+
+    " 个步骤，允许 "+fmt(s.accepted)+" 次，拒绝 "+fmt(s.denied)+" 次，其中内核直接拒绝 "+fmt(s.engine_refused)+" 次。");
+  put(facts,"p","","本批次隔离了单卡脚本，保留 "+fmt(s.missing_scripts)+" 条缺失提示。结果只覆盖图中这类基础行动，未计入整卡通过数量。");
+  put(facts,"p","soft",p.subjects.join("、"));
+  function draw(index) {
+    at = Math.max(0,Math.min(count-1,index));
+    numbers.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===at)));
+    $("pathPrev").disabled = at===0;
+    $("pathNext").disabled = at===count-1;
+    const [a,b] = p.paths.map(path=>path[at]);
+    const n = a.values.filter((x,i)=>x!==b.values[i]).length;
+    $("pathStatus").textContent = (at ? "第 "+at+" 步" : "起点")+"　·　第 "+a.turn+" 回合　·　"+a.active+
+      "行动　·　"+(n?n+" 处不同":"两条走法一致");
+    const target = $("pathResult");
+    target.replaceChildren();
+    const t = put(put(target,"div","table-wrap"),"table","path-table");
+    t.setAttribute("aria-label","两条分支逐项核对");
+    const head = put(put(t,"thead"),"tr");
+    for (const name of ["比较项","选单位","选总部"]) put(head,"th","",name).scope="col";
+    const body = put(t,"tbody"), top = put(body,"tr","path-action");
+    put(top,"th","","本步").scope="row";
+    for (const frame of [a,b]) {
+      const cell = put(top,"td");
+      put(cell,"strong","",frame.title);
+      put(cell,"p","small",frame.outcome);
+    }
+    labels.forEach((label,i)=>{
+      const row=put(body,"tr",i===5?"front":"");
+      const changed=a.values[i]!==b.values[i];
+      const title=put(row,"th","",label);
+      title.scope="row";
+      if (changed) put(title,"span","diff-word","有差异");
+      for (const v of [a,b]) put(row,"td",changed?"differ":"",v.values[i]);
+    });
+    const options = $("pathOptions");
+    options.replaceChildren();
+    [a,b].forEach((v,i)=>{
+      put(options,"p","soft",(i===0?"选单位后":"选总部后")+" · "+v.options.length+" 种行动");
+      put(options,"p","",v.options.join("、") || "已经结束");
+    });
+  }
+  for (let i=0;i<count;i++) {
+    const name=i===p.fork ? "分支" : i ? String(i) : "起点";
+    const b=button(track,i===p.fork?"fork":"",name,()=>draw(i));
+    b.setAttribute("aria-label",i===0 ? "共同起点" : "第 "+i+" 步"+(i===p.fork?"，选择目标":""));
+    numbers.push(b);
+  }
+  $("pathPrev").addEventListener("click",()=>draw(at-1));
+  $("pathNext").addEventListener("click",()=>draw(at+1));
+  $("pathFork").addEventListener("click",()=>draw(p.fork));
+  $("pathsClose").addEventListener("click",()=>dialog.close());
+  opener.hidden = false;
+  opener.addEventListener("click",()=>{
+    draw(p.fork);
+    dialog.showModal();
+    dialog.scrollTop=0;
+    numbers[at].focus({preventScroll:true});
+  });
+  track.addEventListener("keydown",event=>{
+    if (event.key!=="ArrowLeft" && event.key!=="ArrowRight") return;
+    event.preventDefault();
+    draw(at+(event.key==="ArrowLeft"?-1:1));
+    numbers[at].focus({preventScroll:true});
+  });
+}
+positionCompare(data.positions);
+$("version").textContent = "本地快照　·　Steam " + data.build;
+$("scope").value = data.catalog.total ? "official" : "";
+const obs = data.observations;
+if (obs.attempted != null) $("observed").textContent = "全批次普通出牌试算共 " + fmt(obs.attempted) +
+  " 张。调整调用前观察到 " + fmt(obs.before) + " 张有效果，调整后通过重复核对 " + fmt(obs.after) +
+  " 张。额外目标局面、选择分支、触发事件及控制权验证按卡牌去重。";
+if (data.delta.added != null) $("observed").textContent += "相对上一批新增 " + fmt(data.delta.added) +
+  " 项，撤回 " + fmt(data.delta.lost) + " 项。";
+$("query").addEventListener("input",filter);
+$("stage").addEventListener("change",filter);
+$("fn").addEventListener("change",() => { functions($("fn").value); filter(); });
+$("scope").addEventListener("change",() => { metrics(); filter(); });
+$("mode").addEventListener("change",() => { functions(""); filter(); });
+$("clear").addEventListener("click",reset);
+$("help").addEventListener("click",() => {
+  $("legend").hidden = !$("legend").hidden;
+  $("help").setAttribute("aria-expanded",String(!$("legend").hidden));
+});
+metrics();
+filter();
+</script>
+</body>
+</html>

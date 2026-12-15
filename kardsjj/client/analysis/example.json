@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "title": "突破警戒 · 离线分析示例",
+  "source": "demo",
+  "build": "27198077",
+  "initial": {
+    "turn": 6,
+    "active": "my",
+    "winner": null,
+    "analysisReady": true,
+    "analysisHandCounts": {"my": 2, "enemy": 1},
+    "my": {
+      "name": "我方",
+      "nation": "德国",
+      "hq": 14,
+      "credits": 4,
+      "limit": 6
+    },
+    "enemy": {
+      "name": "对方",
+      "nation": "英国",
+      "hq": 7,
+      "credits": 1,
+      "limit": 5
+    },
+    "cards": [
+      {
+        "id": "tank",
+        "name": "突破部队",
+        "key": "demo_tank",
+        "side": "my",
+        "owner": "my",
+        "zone": "support",
+        "kind": "unit",
+        "slot": 0,
+        "cost": 6,
+        "op": 1,
+        "attack": 7,
+        "defense": 4,
+        "moves": 1,
+        "attacks": 1,
+        "tags": [],
+        "armed": false,
+        "known": true,
+        "role": "tank"
+      },
+      {
+        "id": "probe",
+        "name": "佯攻",
+        "key": "demo_probe",
+        "side": "my",
+        "owner": "my",
+        "zone": "hand",
+        "kind": "order",
+        "slot": 0,
+        "cost": 1,
+        "op": 0,
+        "attack": 0,
+        "defense": 0,
+        "moves": 0,
+        "attacks": 0,
+        "tags": [],
+        "armed": false,
+        "known": true,
+        "effect": {
+          "type": "damage",
+          "amount": 1,
+          "target": "hq"
+        }
+      },
+      {
+        "id": "clear",
+        "name": "清除警戒",
+        "key": "demo_clear",
+        "side": "my",
+        "owner": "my",
+        "zone": "hand",
+        "kind": "order",
+        "slot": 1,
+        "cost": 1,
+        "op": 0,
+        "attack": 0,
+        "defense": 0,
+        "moves": 0,
+        "attacks": 0,
+        "tags": [],
+        "armed": false,
+        "known": true,
+        "effect": {
+          "type": "damage",
+          "amount": 3,
+          "target": "unit"
+        }
+      },
+      {
+        "id": "guard",
+        "name": "警戒部队",
+        "key": "demo_guard",
+        "side": "enemy",
+        "owner": "enemy",
+        "zone": "support",
+        "kind": "unit",
+        "slot": 0,
+        "cost": 2,
+        "op": 1,
+        "attack": 2,
+        "defense": 3,
+        "moves": 0,
+        "attacks": 0,
+        "tags": [
+          "guard"
+        ],
+        "armed": false,
+        "known": true
+      },
+      {
+        "id": "stop",
+        "name": "抵消指令",
+        "key": "demo_stop",
+        "side": "enemy",
+        "owner": "enemy",
+        "zone": "hand",
+        "kind": "counter",
+        "slot": 0,
+        "cost": 1,
+        "op": 0,
+        "attack": 0,
+        "defense": 0,
+        "moves": 0,
+        "attacks": 0,
+        "tags": [],
+        "armed": true,
+        "known": false,
+        "effect": {
+          "type": "cancel",
+          "on": "order"
+        }
+      }
+    ]
+  },
+  "events": []
+}

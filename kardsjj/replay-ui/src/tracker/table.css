@@ -1,0 +1,126 @@
+/* Measured desktop layout: the card border is 110 x 150 at 720px board height.
+   The hand follows the 500 x 702 local card files. Never stretch either axis. */
+.mat{position:relative;z-index:2;overflow:hidden;flex:1;min-width:0;container-type:size;background:#533623;box-shadow:inset 0 0 28px #170d07}
+.mapgrid,.midline,.rank,.command,.turnTag,.stacks,.aim{position:absolute}
+.mapgrid{inset:0;background:radial-gradient(ellipse at 50% 53%,#ffe7a907 2%,#18090048 52%,#100602c3 87%,#080403db),linear-gradient(180deg,#33211060,#341d0914 30%,#17060108 65%,#20120c66),url(./wood.svg) center/100% 100%;pointer-events:none}
+.mat>*{--unit:min(11.2cqw,15.28cqh);--gap:calc(var(--unit)*.325);--hand:calc(var(--unit)*1.38)}
+.midline{top:46.7%;left:15%;right:15%;height:.54cqh;background:linear-gradient(90deg,transparent,#160d09aa 8% 92%,transparent);transition:top .38s cubic-bezier(.2,.75,.3,1);pointer-events:none}
+.midline.my{top:33.5%}.midline.enemy{top:58.4%}
+.midline:after{content:'';position:absolute;left:3%;width:94%;height:1.25cqh;top:100%;background:conic-gradient(from 135deg at 50% 0,#1d110ccf 0deg 90deg,transparent 90deg) 0 0/3cqh 100% repeat-x}
+.midline.my:after{top:auto;bottom:100%;transform:scaleY(-1)}
+.midline.neutral{background:transparent;border-top:.6cqh dashed #20140a6b}
+.midline.neutral:after{display:none}
+.midline span{position:absolute;right:100%;top:50%;transform:translateY(-50%);white-space:nowrap;color:#ddcfaf;letter-spacing:.08em;font-size:clamp(10px,1.8cqh,14px);text-shadow:0 1px 3px #160d0a}
+.rank{left:11%;width:78%;justify-content:center;gap:var(--gap);height:22%}
+.rank.enemy-support{top:13.2%}.rank.front{top:37.3%}.rank.my-support{top:61.65%}
+.rank.receiving{background:linear-gradient(90deg,transparent,#fff0ac24,transparent);outline:1px dashed #e8ca84a8}
+.rank.enemy-hand,.rank.my-hand{gap:0;left:15%;width:70%;height:auto;line-height:1}
+.rank.my-hand{top:87.3%}
+.rank.enemy-hand{bottom:92%}
+.uncertain{position:absolute;bottom:-10px;font-size:11px;color:#e6d4b3}
+.command,.turnTag{display:flex;align-items:center;color:#eee7ca;text-shadow:0 2px 4px #160b06,1px 0 4px #160b06}
+.command{left:1.6%;pointer-events:none;z-index:2;gap:1.4cqh;align-items:flex-start;flex-direction:column}
+.command.enemy{bottom:80%;flex-direction:column-reverse}.command.my{top:79.4%}
+.command>span{font-size:clamp(11px,2cqh,17px);letter-spacing:.03em;color:#f8ead2;font-weight:600}
+.command strong{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;align-items:center;text-align:center;
+  font:900 clamp(21px,5.9cqh,55px)/1 Arial;color:#eeb34d;border:max(1px,.27cqh) solid #c2b99c;
+  background:#17170fe8;padding:.45cqh .65cqh;min-width:7.8cqh;min-height:7.4cqh;column-gap:.7cqh;box-shadow:1px 2px 4px #0008}
+.command strong>b{grid-row:1/3;color:inherit;font-weight:900}
+.command strong i,.command strong small{font:bold clamp(10px,2.1cqh,20px)/1.12 Arial;grid-column:2}
+.command strong small{color:#eee9da;border-top:1px solid #c2b99c;padding-top:.2cqh}
+.battleTurn{position:absolute;right:2%;top:63.85%;transform:translateY(-50%);width:max(78px,9.35cqw);z-index:3;text-align:center}
+.battleTurn button{width:100%;min-height:max(26px,4.55cqh);padding:0;border:max(1px,.32cqh) solid #e3dbc2;border-radius:1px;
+  color:#eee8d7;background:#150f0c96;box-shadow:0 1px 5px #120a0780;text-shadow:0 1px 2px #000;font:bold min(2.05cqw,3.1cqh)/1.15 "Microsoft YaHei UI",sans-serif}
+.battleTurn button:disabled{opacity:.64}.battleTurn button:enabled:hover{color:#fff8de;border-color:#fff5bc;background:#614821e6;box-shadow:0 0 12px #ffcd6770}
+.battleTurn span{position:absolute;top:110%;left:0;width:100%;font-size:clamp(10px,1.7cqh,14px);color:#ede3cc;text-shadow:0 1px 3px #160d0a}
+.turnTag{right:1.6%;top:61%;flex-direction:column;color:#f0d7a5;box-shadow:0 2px 7px #160d0766,inset 0 0 0 1px #281a10;border:2px solid #d7c9a999;background:#2c211899;padding:.7cqh .8cqw;letter-spacing:.02em;z-index:1}
+.turnTag b{font-size:clamp(11px,2.05cqh,16px);color:#f6e6cc}.turnTag span{font-size:clamp(10px,1.75cqh,14px);color:var(--side)}
+.stacks{pointer-events:none;inset:0}
+.stack{position:absolute;pointer-events:auto;display:flex;flex-flow:column;gap:0;padding:0;color:#f5e6be;isolation:isolate}
+.stack.deck{width:var(--hand);aspect-ratio:500/702;border:4px double #c1ac7e;background:#252a20;box-shadow:2px 2px #7b694e,4px 4px #9a835b,6px 6px #483f30,8px 8px #95805a,11px 11px #483923,13px 14px #b29867,18px 21px 11px #180e0a}
+.stack.deck:before,.piece.back:before{content:"";position:absolute;inset:3%;border:1px solid #e6ca8e90;background:repeating-linear-gradient(48deg,#ffffff07 0 2px,transparent 2px 6px),repeating-linear-gradient(-48deg,#ffffff07 0 2px,transparent 2px 6px),radial-gradient(#635d41,#292e20);z-index:-1}
+.enemy .stack.deck{transform:rotate(36deg);top:calc(-.99 * var(--hand));left:-1.6%}
+.my .stack.deck{transform:rotate(-38deg);bottom:calc(-.63 * var(--hand));right:1.4%;background:#57482c;box-shadow:-2px -2px #846c46,-4px -4px #e0ce9e,-7px -7px #947a4e,-10px -10px #c0ae82,-14px -14px #534023,-17px -17px #a29273,0 3px 18px #130903}
+.my .stack.deck:before{background:repeating-linear-gradient(-40deg,#503c1e11 0 2px,transparent 2px 5px),radial-gradient(#ac9353,#675028)}
+.stack.deck i{font:normal calc(.43 * var(--hand))/1 Georgia;color:#e4ce9444;border:2px solid #e4ce9455;width:62%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.stack span{font-size:clamp(11px,1.9cqh,15px);color:#f4e7c5}
+.stack b{font:700 clamp(18px,3cqh,32px) Georgia;color:#f6e5b9}
+.stack.discard{padding:4px 7px;border:1px solid #d5c39155;background:#21150c86;flex-flow:row;gap:6px;right:3%;border-radius:2px}
+.enemy .stack.discard{top:5%}.my .stack.discard{bottom:22%}
+.stack.discard b{font:600 14px Arial}
+.stack:hover{filter:brightness(1.2)}
+.piece,.dropSlot{width:var(--unit);height:auto;aspect-ratio:11/15;padding:0;flex:none;position:relative;transition:none}
+.piece{touch-action:none;user-select:none;display:block;overflow:visible;box-shadow:1px 3px 4px #140c09ba,0 0 0 1px #31281d;background:#ded3b9;border:0;border-radius:3px;color:#221e16}
+.piece>*{pointer-events:none}
+.piece.movable{box-shadow:0 0 0 1px #ffe096,0 0 8px 1px #ffc35583,1px 4px 5px #1b120bc9;cursor:grab}
+.piece.targetable,.piece.targetable:enabled:hover{box-shadow:0 0 0 3px #ef8864bd,0 0 20px #8f3727}
+.piece.aimed,.piece.aimed:enabled:hover{box-shadow:0 0 0 4px #f9da70,0 0 25px #e5ab59}
+.piece.dragged{opacity:.46}
+.piece:enabled:hover{background-color:#e6dec6;filter:brightness(1.075);z-index:12;color:#241f16}
+.troop>.art{position:absolute;inset:15% 2% auto;width:96%;height:79%;aspect-ratio:auto;border-radius:0;background:#b9aa87}
+.troop>.art img{height:auto;width:129%;left:-14.5%;top:-18%;transform:none;object-fit:contain}
+.troop>.art:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 69%,#dfd3b763 84%,#ded3b9 99%)}
+.unitName{position:absolute;display:block;top:34%;left:2%;right:2%;white-space:normal;line-height:1.4;font-size:clamp(10px,1.93cqh,16px);font-weight:bold;color:#282012;padding:4px 3px;background:#e5d7b7e6}
+.troop:has(img) .unitName,.held:has(img) .unitName{display:none}
+.cardHead{background:#626c76;height:13%;left:2%;right:2%;top:1.5%;position:absolute;display:flex;align-items:center;justify-content:space-between}
+.enemy .cardHead{background:#5e5d4e}
+.cardHead b{display:grid;place-items:center;height:100%;width:18%;background:#2c2923;border-right:1px solid #d8d2be;color:#f2ebe0;font:800 calc(var(--unit)*.162)/1 Arial}
+.cardHead b{position:relative;z-index:1}
+.cardHead .art,.power i .art{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.cardHead .art:not(:has(img)),.power i .art:not(:has(img)){display:none}
+.cardHead .art img{height:auto;width:105%;left:-2.5%;top:-20%;transform:none}
+.power i{position:relative;overflow:hidden}
+.power i .infantryMark{position:absolute;left:50%;top:50%;width:374%;height:374%;max-width:none;transform:translate(-50%,-50%);object-fit:cover}
+.power i .art img{height:auto;width:605%;left:50%;top:50%;transform:translate(-50%,-73.1%)}
+.power{display:flex;position:absolute;inset:auto 7% 4%;height:19%;align-items:stretch;justify-content:space-between}
+.power b,.power i,.fort strong{display:grid;place-items:center;aspect-ratio:1;font:800 calc(var(--unit)*.176)/1 Arial;background:#2c2b26;color:#eee6d3;text-shadow:0 1px 1px #0004;border:1px solid #d5c8a7}
+.power b:first-child{border-radius:50%}
+.power b:last-child,.fort strong{border-radius:3px 3px 50% 50%}
+.power i{font:600 calc(var(--unit)*.132)/1 'Microsoft YaHei UI';border-radius:2px}
+.tabsOnCard{position:absolute;left:100%;top:3.4%;width:27%;display:grid;grid-auto-rows:1fr;color:#e0dbc6;background:#22221feb;border-radius:0 1px 1px 0;box-shadow:2px 2px 3px #0005}
+.tabsOnCard svg{width:100%;height:auto;aspect-ratio:1/1.05;display:block;fill:currentColor}
+.tabsOnCard [data-status="guard"]{color:#b9b9b0}
+.tabsOnCard [data-status="pinned"]{color:#e37057}
+.fort,.fort:enabled:hover{background:linear-gradient(#f1e8cdc9,#ddcfad7a),url(./map.svg) center/cover,#a89466;color:#30271c;box-shadow:inset 0 0 0 2px #d6c8a6,inset 0 0 14px #65513070,0 0 0 1px #312516,1px 4px 6px #150b07a8}
+.fort svg{position:absolute;left:16%;top:22%;width:68%;height:40%;fill:#433d2d;mix-blend-mode:multiply;opacity:.83}
+.fort b{position:absolute;top:5%;left:0;right:0;font-family:SimSun,serif;letter-spacing:.16em;color:#423727;font-size:calc(var(--unit)*.18);text-align:center}
+.fort strong{position:absolute;bottom:8%;left:28%;width:44%;height:35%;font-size:calc(var(--unit)*.233);border:2px solid #e8dbb9}
+.held{width:var(--hand);height:auto;aspect-ratio:500/702;align-self:center;margin-inline:calc(-.5 * (var(--hand) - min(var(--hand)*.53,57cqw / var(--n))))}
+.held .art.large{width:100%;height:100%;position:absolute;inset:0;aspect-ratio:auto}
+.held .art.large img{object-fit:contain}
+.held:has(img){background:#e4d7ae}
+.held:has(img) .power,.held:has(img) .cardHead{display:none}
+/* Some recent cards are supplied as square paintings without a printed frame. */
+.piece:has(.illustration) .cardHead,.piece:has(.illustration) .power{display:flex}
+.piece:has(.illustration) .cardHead .art,.piece:has(.illustration) .power i .art{display:none}
+.piece:has(.illustration) .unitName{display:block;top:1.5%;left:20%;right:2%;height:13%;padding:0 2%;
+  background:transparent;z-index:1;white-space:nowrap;line-height:1.35;color:#f6ebcf;overflow:hidden;text-overflow:ellipsis;font-size:calc(var(--unit)*.125)}
+.troop>.art img.illustration,.held .art.large img.illustration{width:100%;height:100%;top:0;left:0;object-fit:cover}
+.held:has(.illustration) .art.large{inset:15% 2% auto;width:96%;height:74%}
+.held:has(.illustration) .unitName{font-size:calc(var(--hand)*.12)}
+.held:not(:has(img)) .unitName{top:16%;font-size:clamp(10px,1.8cqh,17px)}
+.held .keyword{position:absolute;top:2%;right:4%;font-size:11px;color:#fff7d6;background:#322315d9;padding:2px 5px}
+.held.back,.held.back:enabled:hover{background:#3d442e;border:3px double #b8a47c;color:#d6bd8f;isolation:isolate}
+.backMark{font:700 4cqh Georgia;opacity:.5}
+.dropSlot{border:2px dashed #ffe199;background:#fff1b029;border-radius:4px;color:#ffe6a8;font-weight:600;display:grid;place-items:center}
+.aim,.proxy,.peek{pointer-events:none;z-index:20}
+.aim{inset:0}
+.proxy{position:absolute;transform:translate(-50%,-50%) rotate(5deg);opacity:.9}
+.peek{position:fixed;width:208px;padding:7px 7px 11px;box-shadow:0 10px 35px #000b;background:#191d18;border:1px solid #ae9561;border-radius:5px;animation:appear .14s .21s both;text-align:center}
+.peek .art.large{width:100%;margin-bottom:7px}
+.peek b{color:#f2d99c}.peek small{margin-top:3px}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+@container (max-height: 410px){
+  .battleTurn span{top:auto;bottom:108%}
+}
+@container (max-width: 640px){
+  .turnTag{right:1%;padding-inline:4px;letter-spacing:0}
+}
+@container (max-aspect-ratio: 6/5){
+  .stack.discard span,.command .ticks{display:none}
+  .turnTag{right:1%;padding-inline:4px}
+  .midline span{letter-spacing:0}
+  .command>span{font-size:11px}
+  .command strong{font-size:4cqh}
+}

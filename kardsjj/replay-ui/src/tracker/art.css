@@ -1,0 +1,45 @@
+/* Only change the painted layers. Piece rectangles and hit targets stay in table.css. */
+.tableTexture,.hqTexture,.backTexture,.mapTexture,.hqCrest,.hqPaper{
+  display:block;position:absolute;pointer-events:none;user-select:none
+}
+.tableTexture,.hqTexture,.backTexture,.hqPaper{inset:0;width:100%;height:100%}
+.mapgrid:has(.tableTexture){background:#39291d}
+.tableTexture{object-fit:fill;filter:brightness(.79) saturate(.88)}
+.mapgrid:has(.tableTexture):after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 51%,#ffebba17 9%,#1b0a0229 55%,#0e0603a8 90%,#0c0705d6),
+             linear-gradient(#0e08075e,transparent 38% 62%,#12090566)
+}
+.fort:has(.hqTexture,.mapTexture){background:#d4c7a8;isolation:isolate}
+.hqTexture,.hqPaper{border-radius:inherit;overflow:hidden;box-shadow:inset 0 0 0 1px #49351c66}
+.hqTexture{object-fit:fill}
+.hqPaper .mapTexture,.sampleCity .mapTexture{width:100%;height:174%;bottom:0;left:0;opacity:.78;object-fit:cover}
+.hqPaper:has(img):after{content:'';position:absolute;inset:0;background:linear-gradient(#f3e5c694,transparent 58%);box-shadow:inset 0 0 10px #30221754,inset 0 0 0 2px #f5eacb8c}
+.fort .hqCrest,.sampleCity .hqCrest{width:132%;height:124%;bottom:46%;left:-16%;filter:brightness(.24) sepia(.45);mix-blend-mode:multiply;opacity:.86}
+.fort:has(.hqCrest) b{top:6.5%;font-size:calc(var(--unit)*.205);text-indent:.16em;font-weight:900;color:#27251e}
+.fort:has(.hqTexture) strong{bottom:6%;font-size:calc(var(--unit)*.202);width:39%;left:30.5%;height:30%}
+.stack.deck:has(.backTexture),.held.back:has(.backTexture){border:0;background:#423d2c}
+.stack.deck:has(.backTexture):before,.held.back:has(.backTexture):before{display:none}
+.backTexture{object-fit:fill;border-radius:inherit;filter:brightness(.86)}
+.tabsOnCard [data-status]{display:grid;place-items:center;aspect-ratio:1/1.05}
+.tabsOnCard .effectTexture{display:block;width:84%;height:auto;filter:sepia(.34) brightness(.88)}
+.tabsOnCard [data-status="guard"] .effectTexture{filter:brightness(.65)}
+.tabsOnCard [data-status="pinned"] .effectTexture{filter:sepia(1) saturate(4) hue-rotate(315deg) brightness(.84)}
+.casualty .effectTexture{display:block;width:100%;height:auto;padding:10%;background:#24231fec;border-radius:4% 4% 48% 48%;border:2px solid #e7dfcb}
+.artSettings fieldset{border:0;padding:0;margin:0 0 18px}
+.artSettings legend{font-weight:bold;color:#ddc79d;padding:0 0 7px}
+.artSettings fieldset div,.artSettings footer{display:flex;flex-wrap:wrap;gap:8px}
+.artSettings fieldset button{border-color:#605e51;font-size:12px;flex:1;min-width:0;padding:5px;line-height:1.5}
+.artSettings .swatch{height:42px;width:30px;object-fit:fill;border-radius:2px;box-shadow:0 1px 3px #0007}
+.artSettings .samples-board .swatch{width:57%;object-fit:cover}
+.artSettings .samples-hq{gap:4px}
+.artSettings .samples-hq button{flex-flow:column;padding:4px 0;font-size:11px}
+.artSettings .samples-hq .swatch{height:62px;width:45px}
+.artSettings .sampleCity{position:relative;overflow:hidden;background:#ddcfad}
+.artSettings .sampleCity .hqCrest{bottom:32%}
+.artSettings .sampleCity b{position:relative;top:8%;font:900 12px SimSun,serif;color:#392c1b}
+.tabsOnCard [data-status]:empty{display:none}
+.modalHead:has(+ .artSettings){justify-content:space-between}
+.artSettings [aria-pressed=true]{background:#414835;color:#f7d590;border-color:#debb72}
+.artSettings footer{margin-top:20px;justify-content:space-between}
+@media(max-width:1050px){header button{padding:4px 6px}header .matchTitle{max-width:26%}}

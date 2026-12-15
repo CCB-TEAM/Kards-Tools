@@ -1,0 +1,63 @@
+{
+  "formatVersion": "1.0",
+  "ruleVersion": "0.2.0",
+  "match": { "id": "private-v37-mulligan", "label": "受控样本：单卡换牌", "capturedAt": "2026-08-14T02:03:00+08:00" },
+  "frame0": {
+    "my": {
+      "label": "我方 · 德国/芬兰",
+      "deck": [
+        { "instanceId": "probe:28", "definitionId": "finnish_boys", "name": "芬兰男孩步兵团", "owner": "my", "kind": "unit", "cost": 3, "attack": 2, "defense": 7, "image": "https://www.kards.com/images/card/v52/zh-Hans/finnish_boys.avif", "keywords": ["守护"] },
+        { "instanceId": "probe:31", "definitionId": "probe:31", "name": "牌库中间样本", "owner": "my", "kind": "unit" },
+        { "instanceId": "probe:32", "definitionId": "probe:32", "name": "牌库末端样本", "owner": "my", "kind": "order" }
+      ],
+      "hand": [
+        { "instanceId": "probe:16", "definitionId": "wolfpack", "name": "狼群战术", "owner": "my", "kind": "order", "cost": 4 },
+        { "instanceId": "probe:37", "definitionId": "probe:37", "name": "未换手牌 37", "owner": "my", "kind": "order", "cost": 2 },
+        { "instanceId": "probe:22", "definitionId": "probe:22", "name": "未换手牌 22", "owner": "my", "kind": "order", "cost": 4 },
+        { "instanceId": "probe:40", "definitionId": "probe:40", "name": "未换手牌 40", "owner": "my", "kind": "order", "cost": 3 }
+      ],
+      "support": [
+        { "instanceId": "my-hq", "definitionId": "hq_germany", "name": "我方总部", "owner": "my", "kind": "hq", "defense": 20 }
+      ]
+    },
+    "enemy": {
+      "label": "敌方",
+      "deck": [{ "instanceId": "enemy-deck", "definitionId": "unknown", "name": "敌方牌库样本", "owner": "enemy", "kind": "order" }],
+      "hand": [{ "instanceId": "enemy-hand", "definitionId": "unknown", "name": "敌方手牌", "owner": "enemy", "kind": "order" }],
+      "support": [{ "instanceId": "enemy-hq", "definitionId": "hq_enemy", "name": "敌方总部", "owner": "enemy", "kind": "hq", "defense": 20 }]
+    },
+    "frontline": [],
+    "trust": "trusted"
+  },
+  "actions": [
+    {
+      "idx": 2,
+      "type": "XActionStartOfTurn",
+      "summary": "我方完成单卡换牌",
+      "zActions": [
+        {
+          "sequence": 0,
+          "type": "MULLIGAN_REPLACE",
+          "summary": "狼群战术回到牌库；芬兰男孩步兵团进入最左手牌槽",
+          "raw": {
+            "source": "atomic-state-package-diff",
+            "returnedCardId": 16,
+            "replacementCardId": 28,
+            "returnedFrom": { "location": 3, "locationNumber": 0 },
+            "returnedTo": { "location": 1, "locationNumber": 18 },
+            "replacementFrom": { "location": 1, "locationNumber": 22 },
+            "replacementTo": { "location": 3, "locationNumber": 0 }
+          },
+          "payload": {
+            "side": "my",
+            "returnedCardInstanceId": "probe:16",
+            "replacementCardInstanceId": "probe:28",
+            "handIndex": 0,
+            "returnedToDeckIndex": 18,
+            "replacementFromDeckIndex": 22
+          }
+        }
+      ]
+    }
+  ]
+}

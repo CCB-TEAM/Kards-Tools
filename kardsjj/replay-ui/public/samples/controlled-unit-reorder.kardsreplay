@@ -1,0 +1,72 @@
+{
+  "formatVersion": "1.0",
+  "ruleVersion": "0.11.0",
+  "match": { "id": "private-v49b-reorder", "label": "真实受控样本：中间单位摧毁后的剩余重排", "capturedAt": "2026-08-14T08:51:52Z" },
+  "frame0": {
+    "my": {
+      "label": "我方",
+      "deck": [],
+      "hand": [],
+      "support": [{ "instanceId": "private-v49b:card:41", "definitionId": "card_location_changchun", "name": "我方总部", "owner": "my", "kind": "hq", "defense": 20 }],
+      "discard": [{ "instanceId": "private-v49b:card:62", "definitionId": "card_unit_panzer_35t_commander", "name": "35(t)指挥车", "owner": "my", "kind": "unit", "attack": 2, "defense": 2 }]
+    },
+    "enemy": {
+      "label": "敌方",
+      "deck": [],
+      "hand": [],
+      "support": [
+        { "instanceId": "private-v49b:card:22", "definitionId": "card_unit_gebirger_pionier_95", "name": "第95山地工兵", "owner": "enemy", "kind": "unit", "attack": 1, "defense": 1 },
+        { "instanceId": "private-v49b:card:1", "definitionId": "card_location_berlin", "name": "敌方总部", "owner": "enemy", "kind": "hq", "defense": 20 },
+        { "instanceId": "private-v49b:card:33", "definitionId": "card_unit_957_volksgrenadier", "name": "第957国民掷弹兵团", "owner": "enemy", "kind": "unit", "attack": 3, "defense": 2 }
+      ],
+      "discard": [{ "instanceId": "private-v49b:card:19", "definitionId": "card_unit_marder_iii_h", "name": "黄鼠狼III H型", "owner": "enemy", "kind": "unit", "attack": 3, "defense": 2 }]
+    },
+    "frontline": [
+      { "instanceId": "private-v49b:card:64", "definitionId": "card_unit_3rd_yokosuka", "name": "横镇第三特别陆战队", "owner": "my", "kind": "unit", "attack": 1, "defense": 1 },
+      { "instanceId": "private-v49b:card:58", "definitionId": "card_unit_41st_bicycle_regiment", "name": "马来银轮部队", "owner": "my", "kind": "unit", "attack": 1, "defense": 1 },
+      { "instanceId": "private-v49b:card:59", "definitionId": "card_unit_41st_bicycle_regiment", "name": "马来银轮部队（二）", "owner": "my", "kind": "unit", "attack": 1, "defense": 1 }
+    ],
+    "trust": "trusted"
+  },
+  "actions": [
+    {
+      "idx": 37,
+      "type": "XActionAttackCard",
+      "summary": "第957国民掷弹兵团摧毁我方中间的马来银轮部队",
+      "zActions": [
+        {
+          "sequence": 0,
+          "type": "ATTACK_CARD",
+          "summary": "第957国民掷弹兵团攻击马来银轮部队（中间单位），将其摧毁；剩余单位前移",
+          "raw": {
+            "source": "all-match-actions",
+            "actionIdx": 37,
+            "actionType": "XActionAttackCard",
+            "note": "攻击方为设备B（敌方），damageDefender/damageAttacker 由攻击方客户端结算；本样本按攻击力3/反击1推断，摧毁由状态包 location=8 确认",
+            "subAction": {
+              "name": "ZActionAttackCard",
+              "attackerCardID": 33,
+              "defenderCardID": 58,
+              "attackerLocation": "Board_HQRight",
+              "defenderLocation": "Board_Frontline",
+              "damageDefender": 3,
+              "damageAttacker": 1,
+              "attackerAttackLeft": 0,
+              "attackerDestroyed": 0,
+              "defenderDestroyed": 1
+            }
+          },
+          "payload": {
+            "attackerInstanceId": "private-v49b:card:33",
+            "defenderInstanceId": "private-v49b:card:58",
+            "damageDefender": 3,
+            "damageAttacker": 1,
+            "attackerAttackLeft": 0,
+            "attackerDestroyed": false,
+            "defenderDestroyed": true
+          }
+        }
+      ]
+    }
+  ]
+}

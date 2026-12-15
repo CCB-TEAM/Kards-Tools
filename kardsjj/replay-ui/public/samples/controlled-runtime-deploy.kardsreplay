@@ -1,0 +1,34 @@
+{
+  "formatVersion": "1.0",
+  "ruleVersion": "0.4.0",
+  "match": { "id": "private-v42-runtime-deploy", "label": "真实受控样本：Ar 196 部署", "capturedAt": "2026-08-14T03:12:00+08:00" },
+  "frame0": {
+    "my": {
+      "label": "我方",
+      "deck": [],
+      "hand": [{ "instanceId": "private-v42:card:18", "definitionId": "card_unit_arado_ar_196", "name": "Ar 196", "owner": "my", "kind": "unit", "cost": 1, "attack": 1, "defense": 2 }],
+      "support": [{ "instanceId": "private-v42:my-hq", "definitionId": "card_location_berlin", "name": "我方总部", "owner": "my", "kind": "hq", "defense": 20 }],
+      "discard": []
+    },
+    "enemy": {
+      "label": "敌方",
+      "deck": [], "hand": [],
+      "support": [{ "instanceId": "private-v42:enemy-hq", "definitionId": "enemy_hq", "name": "敌方总部", "owner": "enemy", "kind": "hq", "defense": 20 }],
+      "discard": []
+    },
+    "frontline": [],
+    "trust": "trusted"
+  },
+  "actions": [{
+    "idx": 51,
+    "type": "CONTROLLED_RUNTIME_DEPLOY_DIFF",
+    "summary": "我方部署 Ar 196 至总部左侧",
+    "zActions": [{
+      "sequence": 0,
+      "type": "DEPLOY_FROM_HAND",
+      "summary": "Ar 196：手牌 → 支援阵线位置 0",
+      "raw": { "source": "named-runtime-object-diff", "cardId": 18, "class": "card_unit_arado_ar_196_C", "stableInstanceKey": "uobject:0x1756280", "from": { "location": 3, "locationNumber": 5 }, "to": { "location": 5, "locationNumber": 0 } },
+      "payload": { "cardInstanceId": "private-v42:card:18", "side": "my", "toZone": "my.support", "insertIndex": 0 }
+    }]
+  }]
+}

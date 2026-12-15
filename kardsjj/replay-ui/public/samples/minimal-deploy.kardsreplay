@@ -1,0 +1,51 @@
+{
+  "formatVersion": "1.0",
+  "ruleVersion": "0.1.0",
+  "match": { "id": "controlled-slice-001", "label": "受控样本：M4 谢尔曼部署", "capturedAt": "2026-08-13T14:00:00+08:00" },
+  "frame0": {
+    "my": {
+      "label": "我方 · 美国",
+      "deck": [
+        { "instanceId": "my-deck-001", "definitionId": "the_desert_rats", "name": "沙漠之鼠", "owner": "my", "kind": "unit", "cost": 2, "attack": 2, "defense": 3, "rulesText": "固定样本中的牌库顶牌。" },
+        { "instanceId": "my-deck-002", "definitionId": "type_93", "name": "九三式装甲车", "owner": "my", "kind": "unit", "cost": 1, "attack": 1, "defense": 2, "rulesText": "固定样本中的第二张牌。" }
+      ],
+      "hand": [
+        { "instanceId": "my-unit-001", "definitionId": "m4_sherman", "name": "M4 谢尔曼", "owner": "my", "kind": "unit", "cost": 4, "attack": 4, "defense": 4, "image": "/cards/m4_sherman.avif", "rulesText": "部署到我方支援阵线，用于验证一次完整状态迁移。", "keywords": ["坦克"] }
+      ],
+      "support": [
+        { "instanceId": "my-hq", "definitionId": "hq_usa", "name": "我方总部", "owner": "my", "kind": "hq", "defense": 20, "rulesText": "总部参与支援阵线排序。" }
+      ]
+    },
+    "enemy": {
+      "label": "敌方 · 德国",
+      "deck": [
+        { "instanceId": "enemy-deck-001", "definitionId": "unknown_enemy_1", "name": "敌方牌库 #1", "owner": "enemy", "kind": "unit" },
+        { "instanceId": "enemy-deck-002", "definitionId": "unknown_enemy_2", "name": "敌方牌库 #2", "owner": "enemy", "kind": "order" }
+      ],
+      "hand": [
+        { "instanceId": "enemy-hand-001", "definitionId": "unknown_enemy_hand", "name": "敌方手牌 #1", "owner": "enemy", "kind": "countermeasure" }
+      ],
+      "support": [
+        { "instanceId": "enemy-hq", "definitionId": "hq_germany", "name": "敌方总部", "owner": "enemy", "kind": "hq", "defense": 20, "rulesText": "总部参与支援阵线排序。" }
+      ]
+    },
+    "frontline": [],
+    "trust": "trusted"
+  },
+  "actions": [
+    {
+      "idx": 1001,
+      "type": "XActionPlayCardFromHand",
+      "summary": "我方部署 M4 谢尔曼",
+      "zActions": [
+        {
+          "sequence": 0,
+          "type": "DEPLOY_FROM_HAND",
+          "summary": "M4 谢尔曼：我方手牌 → 我方支援阵线右侧",
+          "raw": { "action_type": "XActionPlayCardFromHand", "card_instance_id": "my-unit-001", "locationNumber": 1, "newLocationNumber": 1 },
+          "payload": { "cardInstanceId": "my-unit-001", "side": "my", "toZone": "my.support", "insertIndex": 1 }
+        }
+      ]
+    }
+  ]
+}

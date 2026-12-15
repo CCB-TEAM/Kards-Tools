@@ -1,0 +1,31 @@
+{
+  "formatVersion": "1.0",
+  "ruleVersion": "0.3.0",
+  "match": { "id": "private-v41-card-flow", "label": "受控样本：抽牌、效果抽牌与爆牌", "capturedAt": "2026-08-14T02:59:00+08:00" },
+  "frame0": {
+    "my": {
+      "label": "我方",
+      "deck": [
+        { "instanceId": "flow:18", "definitionId": "arado_ar_196", "name": "Ar 196", "owner": "my", "kind": "unit", "cost": 1, "attack": 1, "defense": 2 },
+        { "instanceId": "flow:9", "definitionId": "front_and_homeland", "name": "前线与家乡", "owner": "my", "kind": "order", "cost": 4 }
+      ],
+      "hand": [],
+      "support": [{ "instanceId": "my-hq-flow", "definitionId": "hq", "name": "我方总部", "owner": "my", "kind": "hq", "defense": 20 }],
+      "discard": []
+    },
+    "enemy": {
+      "label": "敌方",
+      "deck": [{ "instanceId": "flow:49", "definitionId": "front_and_homeland", "name": "前线与家乡", "owner": "enemy", "kind": "order", "cost": 4 }],
+      "hand": [],
+      "support": [{ "instanceId": "enemy-hq-flow", "definitionId": "hq", "name": "敌方总部", "owner": "enemy", "kind": "hq", "defense": 20 }],
+      "discard": []
+    },
+    "frontline": [],
+    "trust": "trusted"
+  },
+  "actions": [
+    { "idx": 12, "type": "TURN_DRAW", "summary": "我方正常回合抽牌", "zActions": [{ "sequence": 0, "type": "DRAW_FROM_DECK", "summary": "Ar 196：普通抽牌", "raw": { "source": "named-runtime-object-diff", "cardId": 18 }, "payload": { "side": "my", "cardInstanceId": "flow:18", "fromDeckIndex": 0, "toHandIndex": 0, "drawKind": "normal" } }] },
+    { "idx": 12, "type": "EFFECT_DRAW", "summary": "第四回合卡牌效果自动抽牌", "zActions": [{ "sequence": 1, "type": "DRAW_FROM_DECK", "summary": "前线与家乡：效果抽牌", "raw": { "source": "named-runtime-object-diff", "cardId": 9 }, "payload": { "side": "my", "cardInstanceId": "flow:9", "fromDeckIndex": 1, "toHandIndex": 1, "drawKind": "effect" } }] },
+    { "idx": 16, "type": "EFFECT_BURN", "summary": "敌方手牌已满，效果牌溢出", "zActions": [{ "sequence": 0, "type": "BURN_FROM_DECK", "summary": "前线与家乡：牌库 → 弃牌/溢出区", "raw": { "source": "named-runtime-object-diff", "cardId": 49 }, "payload": { "side": "enemy", "cardInstanceId": "flow:49", "fromDeckIndex": 0, "toDiscardIndex": 0, "drawKind": "effect" } }] }
+  ]
+}

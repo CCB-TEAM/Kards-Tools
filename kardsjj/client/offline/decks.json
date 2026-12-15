@@ -1,0 +1,28 @@
+{
+  "德国": {
+    "card_unit_1st_infantry_regiment": 4,
+    "card_unit_panzer_ii_a": 4,
+    "card_unit_4_pioneer": 4,
+    "card_unit_henschel_hs_123": 4,
+    "card_unit_grenadier_245": 4,
+    "card_unit_me_bf_109_g": 4,
+    "card_unit_panzer_iii_j": 3,
+    "card_unit_panzer_iv_g": 3,
+    "card_unit_junkers_ju_88": 3,
+    "card_event_dive_bombing": 3,
+    "card_event_careless_talk": 3
+  },
+  "英国": {
+    "card_unit_gladiator": 4,
+    "card_unit_swordfish": 4,
+    "card_unit_111th_indian_brigade": 4,
+    "card_unit_2_pounder": 4,
+    "card_unit_5th_brigade": 4,
+    "card_unit_hurricane": 4,
+    "card_unit_25_pounder": 3,
+    "card_unit_churchill": 3,
+    "card_unit_spitfire": 3,
+    "card_event_naval_support": 3,
+    "card_event_for_the_king": 3
+  }
+}

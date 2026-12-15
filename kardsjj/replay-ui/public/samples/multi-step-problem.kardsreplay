@@ -1,0 +1,30 @@
+{
+  "formatVersion": "1.0",
+  "ruleVersion": "0.2.0",
+  "match": { "id": "problem-frame-demo", "label": "受控样本：多步与问题帧", "capturedAt": "2026-08-14T02:20:00+08:00" },
+  "frame0": {
+    "my": {
+      "label": "我方",
+      "deck": [{ "instanceId": "replacement", "definitionId": "finnish_boys", "name": "芬兰男孩步兵团", "owner": "my", "kind": "unit", "attack": 2, "defense": 7, "cost": 3 }],
+      "hand": [{ "instanceId": "returned", "definitionId": "wolfpack", "name": "狼群战术", "owner": "my", "kind": "order", "cost": 4 }],
+      "support": [{ "instanceId": "my-hq", "definitionId": "hq", "name": "我方总部", "owner": "my", "kind": "hq", "defense": 20 }]
+    },
+    "enemy": { "label": "敌方", "deck": [], "hand": [], "support": [{ "instanceId": "enemy-hq", "definitionId": "hq", "name": "敌方总部", "owner": "enemy", "kind": "hq", "defense": 20 }] },
+    "frontline": [],
+    "trust": "trusted"
+  },
+  "actions": [
+    {
+      "idx": 1,
+      "type": "CONTROLLED_MULLIGAN_DIFF",
+      "summary": "完成换牌",
+      "zActions": [{ "sequence": 0, "type": "MULLIGAN_REPLACE", "summary": "狼群战术换成芬兰男孩步兵团", "raw": {}, "payload": { "side": "my", "returnedCardInstanceId": "returned", "replacementCardInstanceId": "replacement", "handIndex": 0, "returnedToDeckIndex": 0, "replacementFromDeckIndex": 0 } }]
+    },
+    {
+      "idx": 2,
+      "type": "XActionPlayCardFromHand",
+      "summary": "故意引用不存在实例以形成问题帧",
+      "zActions": [{ "sequence": 0, "type": "DEPLOY_FROM_HAND", "summary": "不存在实例：手牌 → 支援阵线", "raw": { "fixture": "intentional-failure" }, "payload": { "cardInstanceId": "missing-instance", "side": "my", "toZone": "my.support", "insertIndex": 1 } }]
+    }
+  ]
+}

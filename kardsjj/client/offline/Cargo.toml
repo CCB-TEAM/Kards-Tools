@@ -1,0 +1,13 @@
+[package]
+name = "jj-local"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+kards-core = {path = "../../data/offline-core/source/core"}
+serde = {version = "1", features = ["derive"]}
+serde_json = {version = "1", features = ["preserve_order"]}
+
+[profile.dev]
+debug = 0

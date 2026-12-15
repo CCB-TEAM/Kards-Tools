@@ -1,0 +1,179 @@
+{
+  "format": "kardstool-frames/1",
+  "build": "demo-local",
+  "perspective": "left",
+  "match": {
+    "player_id_left": 1,
+    "player_id_right": 2,
+    "start_side": "left",
+    "current_turn": 1,
+    "kredits_left": 0,
+    "max_kredits_left": 0,
+    "kredits_right": 0,
+    "max_kredits_right": 0
+  },
+  "starting_data": {
+    "location_card_left": {"card_id":1,"name":"card_hq_demo_left","location":"Board_HQleft","location_number":0,"faction":"英国","defense":20},
+    "location_card_right": {"card_id":2,"name":"card_hq_demo_right","location":"Board_HQright","location_number":0,"faction":"法国","defense":20},
+    "starting_hand_left": [
+      {"card_id":11,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Hand_left","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false}
+    ],
+    "deck_left": [
+      {"card_id":12,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Deck_left","location_number":1,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false}
+    ],
+    "starting_hand_right": [
+      {"card_id":21,"name":"card_unit_demo_beta","display_name":"演示乙队","side":"right","originalSide":"right","location":"Hand_right","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false}
+    ],
+    "deck_right": [
+      {"card_id":22,"name":"card_unit_demo_gamma","display_name":"演示丙队","side":"right","originalSide":"right","location":"Deck_right","location_number":1,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false}
+    ]
+  },
+  "actions": [
+    {
+      "action_id": 1,
+      "turn_number": 1,
+      "player_id": 1,
+      "action_type": "XActionStartOfTurn",
+      "action_data": {
+        "side": "left"
+      },
+      "state": {
+        "current_turn": 1,
+        "action_side": "left",
+        "winner_side": null,
+        "hq_left": 20,
+        "hq_right": 20,
+        "hq_slot_left": 0,
+        "hq_slot_right": 0,
+        "kredits_left": 1,
+        "max_kredits_left": 1,
+        "kredits_right": 0,
+        "max_kredits_right": 0,
+        "cards": [
+          {"card_id":11,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Hand_left","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":12,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Hand_left","location_number":1,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":21,"name":"card_unit_demo_beta","display_name":"演示乙队","side":"right","originalSide":"right","location":"Hand_right","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":22,"name":"card_unit_demo_gamma","display_name":"演示丙队","side":"right","originalSide":"right","location":"Deck_right","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false}
+        ]
+      }
+    },
+    {
+      "action_id": 2,
+      "turn_number": 1,
+      "player_id": 1,
+      "action_type": "XActionPlayCardFromHand",
+      "action_data": {
+        "0": "12",
+        "1": "0",
+        "2": "0",
+        "3": "-1"
+      },
+      "state": {
+        "current_turn": 1,
+        "action_side": "left",
+        "winner_side": null,
+        "hq_left": 20,
+        "hq_right": 20,
+        "hq_slot_left": 1,
+        "hq_slot_right": 0,
+        "kredits_left": 0,
+        "max_kredits_left": 1,
+        "kredits_right": 0,
+        "max_kredits_right": 0,
+        "cards": [
+          {"card_id":11,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Hand_left","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":12,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Board_HQleft","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":true},
+          {"card_id":21,"name":"card_unit_demo_beta","display_name":"演示乙队","side":"right","originalSide":"right","location":"Hand_right","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":22,"name":"card_unit_demo_gamma","display_name":"演示丙队","side":"right","originalSide":"right","location":"Deck_right","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false}
+        ]
+      }
+    },
+    {
+      "action_id": 3,
+      "turn_number": 2,
+      "player_id": 1,
+      "action_type": "XActionEndOfTurn",
+      "action_data": {
+        "side": "left"
+      },
+      "state": {
+        "current_turn": 2,
+        "action_side": "right",
+        "winner_side": null,
+        "hq_left": 20,
+        "hq_right": 20,
+        "hq_slot_left": 1,
+        "hq_slot_right": 0,
+        "kredits_left": 0,
+        "max_kredits_left": 1,
+        "kredits_right": 0,
+        "max_kredits_right": 0,
+        "cards": [
+          {"card_id":11,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Hand_left","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":12,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Board_HQleft","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":true},
+          {"card_id":21,"name":"card_unit_demo_beta","display_name":"演示乙队","side":"right","originalSide":"right","location":"Hand_right","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":22,"name":"card_unit_demo_gamma","display_name":"演示丙队","side":"right","originalSide":"right","location":"Deck_right","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false}
+        ]
+      }
+    },
+    {
+      "action_id": 4,
+      "turn_number": 2,
+      "player_id": 2,
+      "action_type": "XActionStartOfTurn",
+      "action_data": {
+        "side": "right"
+      },
+      "state": {
+        "current_turn": 2,
+        "action_side": "right",
+        "winner_side": null,
+        "hq_left": 20,
+        "hq_right": 20,
+        "hq_slot_left": 1,
+        "hq_slot_right": 0,
+        "kredits_left": 0,
+        "max_kredits_left": 1,
+        "kredits_right": 1,
+        "max_kredits_right": 1,
+        "cards": [
+          {"card_id":11,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Hand_left","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":12,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Board_HQleft","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":true},
+          {"card_id":21,"name":"card_unit_demo_beta","display_name":"演示乙队","side":"right","originalSide":"right","location":"Hand_right","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":22,"name":"card_unit_demo_gamma","display_name":"演示丙队","side":"right","originalSide":"right","location":"Hand_right","location_number":1,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false}
+        ]
+      }
+    },
+    {
+      "action_id": 5,
+      "turn_number": 2,
+      "player_id": 2,
+      "action_type": "PC",
+      "action_data": {
+        "cardID": 21,
+        "locationNumber": 0,
+        "targetCardID": 0,
+        "chooseOneIndex": -1
+      },
+      "state": {
+        "current_turn": 2,
+        "action_side": "right",
+        "winner_side": null,
+        "hq_left": 20,
+        "hq_right": 20,
+        "hq_slot_left": 1,
+        "hq_slot_right": 1,
+        "kredits_left": 0,
+        "max_kredits_left": 1,
+        "kredits_right": 0,
+        "max_kredits_right": 1,
+        "cards": [
+          {"card_id":11,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Hand_left","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false},
+          {"card_id":12,"name":"card_unit_demo_alpha","display_name":"演示甲队","side":"left","originalSide":"left","location":"Board_HQleft","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":true},
+          {"card_id":21,"name":"card_unit_demo_beta","display_name":"演示乙队","side":"right","originalSide":"right","location":"Board_HQright","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":true},
+          {"card_id":22,"name":"card_unit_demo_gamma","display_name":"演示丙队","side":"right","originalSide":"right","location":"Hand_right","location_number":0,"kind":"unit","kredits":1,"operationCost":1,"attack":1,"defense":2,"moves":0,"attacks":0,"tags":[],"armed":false,"known":false}
+        ]
+      }
+    }
+  ]
+}

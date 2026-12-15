@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "source": "klink",
+  "title": "前线突破 · KLink 离线构造局",
+  "build": "KLink 609443a9 / data 8951556",
+  "initial": {
+    "turn": 7,
+    "active": "my",
+    "winner": null,
+    "frontlineOwner": "my",
+    "my": {
+      "name": "我方",
+      "nation": "德国",
+      "hq": 20,
+      "hqSlot": 0,
+      "credits": 4,
+      "limit": 6
+    },
+    "enemy": {
+      "name": "对方",
+      "nation": "英国",
+      "hq": 5,
+      "hqSlot": 0,
+      "credits": 0,
+      "limit": 0
+    },
+    "cards": [
+      {
+        "id": "2",
+        "key": "panzer_iiij",
+        "name": "三号坦克 J 型",
+        "role": "tank",
+        "side": "my",
+        "owner": "my",
+        "zone": "support",
+        "kind": "unit",
+        "slot": 0,
+        "cost": 4,
+        "op": 2,
+        "attack": 4,
+        "defense": 5,
+        "moves": 1,
+        "attacks": 1,
+        "tags": [
+          "blitz"
+        ],
+        "armor": 0,
+        "armed": false,
+        "known": true
+      },
+      {
+        "id": "3",
+        "key": "1st_infantry_regiment",
+        "name": "永先者团",
+        "role": "ground",
+        "side": "my",
+        "owner": "my",
+        "zone": "front",
+        "kind": "unit",
+        "slot": 0,
+        "cost": 1,
+        "op": 0,
+        "attack": 1,
+        "defense": 2,
+        "moves": 1,
+        "attacks": 1,
+        "tags": [],
+        "armor": 0,
+        "armed": false,
+        "known": true
+      }
+    ],
+    "analysisReady": true,
+    "analysisHandCounts": {
+      "my": 0,
+      "enemy": 0
+    }
+  },
+  "events": []
+}

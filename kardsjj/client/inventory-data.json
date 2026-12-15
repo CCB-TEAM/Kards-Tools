@@ -1,0 +1,521 @@
+{
+  "emotes": {
+    "emote_ach_nein": [
+      3,
+      "啊，不！"
+    ],
+    "emote_achtung": [
+      6,
+      "敬礼！"
+    ],
+    "emote_alpha": [
+      5,
+      "笑死了，菜鸟！"
+    ],
+    "emote_another_day": [
+      1,
+      "来日再会"
+    ],
+    "emote_appreciate": [
+      2,
+      "感谢"
+    ],
+    "emote_bahaha": [
+      5,
+      "哇哈哈哈！"
+    ],
+    "emote_banzai": [
+      7,
+      "万岁！"
+    ],
+    "emote_battle_begin": [
+      0,
+      "开始战斗吧"
+    ],
+    "emote_better_best": [
+      2,
+      "众人之上，强者之列"
+    ],
+    "emote_blood_honor": [
+      7,
+      "生死荣辱！"
+    ],
+    "emote_cheerio": [
+      1,
+      "幸会"
+    ],
+    "emote_chin": [
+      4,
+      "别灰心"
+    ],
+    "emote_comrade": [
+      0,
+      "你好，同志"
+    ],
+    "emote_cool": [
+      4,
+      "那还挺酷"
+    ],
+    "emote_cool_deck": [
+      2,
+      "漂亮的卡组"
+    ],
+    "emote_curses": [
+      7,
+      "该死！"
+    ],
+    "emote_day_to_die": [
+      1,
+      "英勇献身的好日子"
+    ],
+    "emote_destroyed": [
+      5,
+      "你将被毁灭"
+    ],
+    "emote_devotion": [
+      5,
+      "我发现你缺乏专注"
+    ],
+    "emote_doubt": [
+      2,
+      "没想到你有这等实力"
+    ],
+    "emote_drunken_life": [
+      6,
+      "醉生梦死"
+    ],
+    "emote_duty": [
+      0,
+      "义重如山岳，死轻如鸿毛"
+    ],
+    "emote_emperor": [
+      2,
+      "天皇表示赞同"
+    ],
+    "emote_fubar": [
+      6,
+      "糟糕透了"
+    ],
+    "emote_gg": [
+      1,
+      "望胜者实至名归"
+    ],
+    "emote_glhf": [
+      0,
+      "祝好运，玩开心"
+    ],
+    "emote_glory_empire": [
+      7,
+      "荣耀属于帝国！"
+    ],
+    "emote_go": [
+      6,
+      "该你了"
+    ],
+    "emote_good_game": [
+      1,
+      "打得不错，我的朋友"
+    ],
+    "emote_goodness": [
+      3,
+      "我的天呐"
+    ],
+    "emote_gratitude": [
+      4,
+      "我很感激"
+    ],
+    "emote_greetings": [
+      0,
+      "向你问好，我的朋友"
+    ],
+    "emote_hello": [
+      0,
+      "哈喽"
+    ],
+    "emote_honorable_fight": [
+      1,
+      "一场光荣的战斗"
+    ],
+    "emote_hurt": [
+      7,
+      "好痛！"
+    ],
+    "emote_impossible": [
+      4,
+      "不可能！"
+    ],
+    "emote_impressive": [
+      2,
+      "刮目相看"
+    ],
+    "emote_interesting": [
+      3,
+      "真是有趣的策略"
+    ],
+    "emote_join_discord": [
+      1,
+      "加入 KARDS Discord 频道吧"
+    ],
+    "emote_jolly_good": [
+      2,
+      "很好"
+    ],
+    "emote_kidding": [
+      5,
+      "你在开玩笑吗？"
+    ],
+    "emote_king_country": [
+      7,
+      "为了国王和祖国！"
+    ],
+    "emote_mate": [
+      0,
+      "欢迎，伙伴"
+    ],
+    "emote_mistake": [
+      3,
+      "那是个错误"
+    ],
+    "emote_mother_russia": [
+      5,
+      "俄罗斯母亲将碾碎你！"
+    ],
+    "emote_name_noted": [
+      6,
+      "你的名字我记下了"
+    ],
+    "emote_nice": [
+      4,
+      "漂亮！"
+    ],
+    "emote_no_surrender": [
+      7,
+      "我们绝不投降！"
+    ],
+    "emote_not_long": [
+      5,
+      "这不会花太长时间"
+    ],
+    "emote_not_one_step_back": [
+      3,
+      "一步都不许后退！"
+    ],
+    "emote_old_chap": [
+      3,
+      "抱歉，老伙计"
+    ],
+    "emote_oops": [
+      3,
+      "哎哟"
+    ],
+    "emote_pardon": [
+      6,
+      "抱歉，我的好伙伴"
+    ],
+    "emote_peace_through_strength": [
+      0,
+      "力量换取和平"
+    ],
+    "emote_plan": [
+      2,
+      "一切按计划进行"
+    ],
+    "emote_prepare_crush": [
+      7,
+      "准备好被碾碎吧！"
+    ],
+    "emote_rather_bad": [
+      5,
+      "那相当糟糕"
+    ],
+    "emote_red_army": [
+      7,
+      "一切荣耀属于红军！"
+    ],
+    "emote_second_to_none": [
+      1,
+      "首屈一指"
+    ],
+    "emote_sorry": [
+      3,
+      "抱歉"
+    ],
+    "emote_splendid": [
+      2,
+      "精美绝伦"
+    ],
+    "emote_stalin_waits": [
+      6,
+      "斯大林不会等待任何人"
+    ],
+    "emote_style": [
+      4,
+      "我喜欢你的风格"
+    ],
+    "emote_thanks": [
+      2,
+      "谢谢"
+    ],
+    "emote_thanks_for_game": [
+      1,
+      "感谢带来这场比赛"
+    ],
+    "emote_tough_break": [
+      3,
+      "运气不佳啊，伙计"
+    ],
+    "emote_turn": [
+      6,
+      "轮到我了吗？"
+    ],
+    "emote_up_to": [
+      5,
+      "你在打什么主意？"
+    ],
+    "emote_ura": [
+      6,
+      "呜啦！"
+    ],
+    "emote_ve_day_victory": [
+      1,
+      "胜利！"
+    ],
+    "emote_victory": [
+      5,
+      "胜券在握"
+    ],
+    "emote_well_fought": [
+      1,
+      "打得好"
+    ],
+    "emote_well_played": [
+      4,
+      "打得不错"
+    ],
+    "emote_well_well": [
+      0,
+      "看啊，看啊，这是谁来了？"
+    ],
+    "emote_will_not_do": [
+      3,
+      "这行不通"
+    ],
+    "emote_worthy": [
+      4,
+      "你是个可敬的对手"
+    ],
+    "emote_zzz": [
+      6,
+      "zzz"
+    ]
+  },
+  "location": [
+    "0N",
+    "0O",
+    "0P",
+    "0Q",
+    "0R",
+    "0S",
+    "0T",
+    "0U",
+    "0V",
+    "0W",
+    "0X",
+    "3A",
+    "3B",
+    "3C",
+    "3D",
+    "3E",
+    "3F",
+    "3G",
+    "3H",
+    "3I",
+    "3J",
+    "3K",
+    "3u",
+    "3v",
+    "3w",
+    "3x",
+    "3y",
+    "3z",
+    "6l",
+    "6m",
+    "6n",
+    "6o",
+    "6p",
+    "6q",
+    "6r",
+    "6s",
+    "6t",
+    "6u",
+    "6v",
+    "8A",
+    "8v",
+    "8w",
+    "8x",
+    "8y",
+    "8z",
+    "A",
+    "AA",
+    "AB",
+    "AC",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AH",
+    "AI",
+    "AJ",
+    "AK",
+    "AL",
+    "AM",
+    "AN",
+    "AO",
+    "AP",
+    "AQ",
+    "AR",
+    "AU",
+    "AV",
+    "AW",
+    "AX",
+    "AY",
+    "AZ",
+    "Ap",
+    "Aq",
+    "Ar",
+    "As",
+    "At",
+    "Au",
+    "Av",
+    "Aw",
+    "Ax",
+    "Ay",
+    "Az",
+    "B",
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "BA",
+    "BB",
+    "BC",
+    "BD",
+    "BE",
+    "BF",
+    "BG",
+    "BH",
+    "BI",
+    "BJ",
+    "BK",
+    "BL",
+    "BM",
+    "BQ",
+    "BR",
+    "BS",
+    "BT",
+    "BU",
+    "BV",
+    "BW",
+    "BX",
+    "BY",
+    "BZ",
+    "Bz",
+    "C",
+    "C0",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "CU",
+    "CV",
+    "CW",
+    "CX",
+    "CY",
+    "CZ",
+    "Ca",
+    "Cb",
+    "Cc",
+    "Cd",
+    "Ce",
+    "Cf",
+    "Cg",
+    "Ch",
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "DE",
+    "Ec",
+    "Gb",
+    "Gc",
+    "ce",
+    "cf",
+    "cg",
+    "ch",
+    "ci",
+    "cj",
+    "ck",
+    "cl",
+    "cm",
+    "cn",
+    "co",
+    "eA",
+    "eE",
+    "et",
+    "eu",
+    "ev",
+    "ew",
+    "ex",
+    "ez",
+    "oi",
+    "oj",
+    "ok",
+    "ol",
+    "om",
+    "rl",
+    "rm",
+    "ro",
+    "rp",
+    "rq",
+    "uF",
+    "xT",
+    "xa"
+  ],
+  "wildcard": [
+    "hb",
+    "hc",
+    "hd",
+    "he",
+    "hf",
+    "hg",
+    "hh",
+    "hi",
+    "hj",
+    "hk",
+    "hl",
+    "hm",
+    "hn",
+    "ho",
+    "hp",
+    "hq",
+    "hr",
+    "hs",
+    "ht",
+    "hu",
+    "hv",
+    "hw",
+    "hx",
+    "hy"
+  ]
+}

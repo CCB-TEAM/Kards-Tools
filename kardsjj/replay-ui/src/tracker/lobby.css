@@ -1,0 +1,47 @@
+dialog.ll-wide{width:min(748px,94vw);max-height:91dvh;border:1px solid #67634d;background:#20241f;border-radius:6px}
+.ll-wide .modalHead{padding:19px 0 16px;justify-content:space-between}
+.ll-policy{display:grid;gap:5px;background:#141914;border-left:3px solid var(--gold);padding:12px 14px;margin:12px 0;font-size:14px}
+.ll-policy label{cursor:pointer;color:var(--gold);font-weight:600}
+.ll-policy input{accent-color:var(--gold);vertical-align:middle}
+.ll-policy small{color:var(--quiet);font-size:12px;line-height:1.5}
+.lobby p,.ll-events small{color:var(--quiet);font-size:13px;line-height:1.6}
+.ll-tabs,.ll-row,.ll-modes,.ll-quick,.ll-filter,.ll-game,.ll-smart{display:flex;align-items:center;gap:10px}
+.ll-tabs{gap:24px;border-bottom:1px solid var(--rule);margin-bottom:17px}
+.ll-tabs button{border-radius:0;color:var(--quiet);font-weight:600;padding:8px 4px 12px}
+.ll-tabs button[aria-pressed=true]{color:var(--gold);border-bottom:2px solid}
+.ll-row{justify-content:space-between}
+.ll-row select,.ll-filter input,.ll-filter select{background:#171b16;color:var(--text);border:1px solid #464c40;padding:7px 10px;border-radius:3px;min-width:0}
+.ll-row select{max-width:375px}
+.ll-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.ll-decks{display:flex;flex-direction:column;gap:7px;overflow:auto;max-height:275px;padding-right:4px}
+.ll-decks button,.ll-quick button{background:#181c17;border:1px solid #42463a;border-radius:4px;text-align:left;justify-content:flex-start;gap:14px;padding:10px 12px}
+.ll-decks button[aria-pressed=true],.ll-modes button[aria-pressed=true]{border-color:#d9b76c;background:#393425;color:var(--gold)}
+.ll-decks img{width:44px;aspect-ratio:5/7;object-fit:cover;border-radius:2px;box-shadow:0 3px 8px #0009}
+.ll-decks div{min-width:0}
+.ll-decks b,.ll-game b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ll-decks small,.ll-game small{margin-top:3px}
+.ll-decks .ll-bad{color:var(--salmon)}
+.ll-start,.ll-empty{background:linear-gradient(135deg,#353d2f,#252a21);border:1px solid #4a513f;border-radius:5px;padding:19px}
+.ll-empty{margin-top:14px}
+.ll-start h2{overflow-wrap:anywhere;margin:6px 0 18px}
+.ll-modes{gap:5px}
+.ll-modes button{flex:1;border:1px solid #515444;background:#161b15}
+.ll-start .gold{width:100%;padding:10px;font-size:16px;margin-top:7px}
+.ll-quick button{flex:1;justify-content:space-between;padding:14px}
+.ll-event{padding:16px 0;border-bottom:1px solid var(--rule)}
+.ll-event p{color:var(--text);margin:7px 0}
+.ll-event span,.ll-event a,.ll-samples summary{color:var(--gold);font-size:13px}
+.ll-filter{flex-wrap:wrap;gap:6px}
+.ll-filter input[type=search]{flex:1;min-width:155px}
+.ll-filter>*{font-size:13px}
+.ll-archive{margin:17px 0 10px}
+.ll-archive strong{color:var(--quiet)}
+.ll-game{padding:7px 12px;border:1px solid var(--rule);background:#1a1f19;border-radius:4px;margin:7px 0}
+.ll-current{background:#353224;border-color:#87734d}
+.ll-game button:first-child{flex:1;min-width:0;align-items:start;flex-direction:column;gap:0;text-align:left}
+.ll-samples summary{cursor:pointer;margin:19px 0 10px}
+.player select[aria-label="回放速度"]{width:66px}
+.ll-smart{white-space:nowrap;color:var(--quiet);gap:4px;cursor:pointer}
+.ll-smart input{accent-color:var(--gold)}
+.localControls span.suggest{white-space:nowrap;padding:5px 10px;border-radius:4px}
+@media(max-width:1100px){header section{gap:2px}header button{padding-inline:7px}.localControls{gap:5px}}

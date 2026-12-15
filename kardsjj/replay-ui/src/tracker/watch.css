@@ -1,0 +1,21 @@
+.watchLink,.watchStatus{color:var(--gold)}
+.watchHeader .matchTitle{flex-shrink:1}
+.watchHeader select{font-size:13px}
+.watchStatus{font-size:13px;max-width:23vw;margin-right:8px}
+.watchStatus.on{color:var(--teal)}
+.watchStatus.on:before{content:'';display:inline-block;background:currentColor;border-radius:50%;width:7px;height:7px;margin-right:7px}
+.watchEmpty{align-items:center;justify-content:center;background:radial-gradient(ellipse,#3b3929,#141611 75%)}
+.watchEmpty>div{text-align:center;padding:32px}
+.watchEmpty svg{width:42px;height:42px;color:var(--gold);margin-bottom:18px}
+.watchEmpty p{margin:12px 0 24px;color:var(--quiet)}
+.watchRows{margin-top:12px}
+.watchRows>div{display:flex;gap:15px;padding:9px 6px;border-top:1px solid var(--rule)}
+.watchRows span{color:var(--quiet);min-width:146px}
+.watchRows .focused{background:#e2be7321}
+.watchRows .focused b{color:var(--gold)}
+.watchRows small{display:block;margin:4px 0;color:var(--gold);font-size:12px;white-space:normal}
+.liveChoice{width:100%;justify-content:flex-start;border-bottom:1px solid var(--rule);border-radius:0;white-space:normal;text-align:left;padding:12px}
+.liveChoice b{color:var(--gold);min-width:42px}
+.liveChoice:enabled:hover{background:#d5b06821}
+@media(max-width:1250px){header section{gap:2px}header section button{padding-inline:7px}.matchTitle{margin-left:6px;padding-left:8px}}
+@media(max-width:1050px){header section:not(.watchHeader) .brand{font-size:0;gap:0}header section .seg button{padding-inline:5px}}
